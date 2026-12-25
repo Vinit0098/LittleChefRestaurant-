@@ -1,0 +1,61 @@
+# Unity generated folders (nested project root)
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Ll]ibrary/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Tt]emp/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Oo]bj/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Bb]uild/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Bb]uilds/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Ll]ogs/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Uu]ser[Ss]ettings/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Mm]emory[Cc]aptures/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Rr]ecordings/
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Aa]ssets/AssetStoreTools*
+/[Ll]ittle[Cc]hef[Rr]estaurant/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Also ignore if ever opened at root
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+
+# IDE / project files
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity meta / crash / build artifacts
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,6 +1,6 @@
 # Little Chef Restaurant — Progress Tracker (`PROGRESS.md`)
 
-**Current Phase:** Phase 1 — Code & Editor Generator Ready (Awaiting User Build & Test in Unity)  
+**Current Phase:** Phase 2 — Android Setup & Safe Area Ready (Awaiting User Build & Test in Unity)  
 **Unity Version:** `6000.7.1f1` (Universal 2D, `URP 17.7.0`, New Input System `6.7.0`)  
 **Unity Project Path:** `LittleChefRestaurant/LittleChefRestaurant/`
 
@@ -15,18 +15,18 @@
   - Initialized Git repository (no commit yet — waiting for Phase 0 approval).
   - **Zero game code written** as instructed.
 
-- [x] **Phase 1: Vertical Slice (Pending User Verification inside Unity)**
+- [x] **Phase 1: Vertical Slice (Built in Unity & Committed to Git)**
   - Created modular Phase 1 C# scripts under `Assets/Scripts/` (`Core`, `Cooking`, `Customers`, `Gameplay`, `Economy`, `UI`).
-  - Enforced **Override 1**: Burger = `Bottom Bun → Lettuce → Tomato → Cooked Patty → Top Bun` (NO cheese; Cheese decoy button included so wrong-ingredient hint explicitly teaches regular Burgers have no cheese).
-  - Enforced **Override 2**: Gold Coins ONLY (`EconomyManager`).
-  - Enforced single-payout safety (`order.isPaid` + `order.isServed` guards in `OrderManager`).
-  - Built automated placeholder PNG art generator (`LittleChefPlaceholderArtGenerator.cs`) and one-click scene/prefab/ScriptableObject builder (`LittleChefPhase1Builder.cs` → menu `Little Chef/Phase 1: Build Vertical Slice`).
-  - Configured New Input System `InputSystemUIInputModule` with `AssignDefaultActions()` and built-in `LegacyRuntime.ttf` font (no TMP import required).
-  - **Requires Unity Editor verification** (run menu item, confirm 0 Console errors, play vertical slice).
+  - Built in Unity (`MainMenu.unity`, `Restaurant.unity`, ScriptableObjects, prefabs, and placeholder sprites generated cleanly).
+  - Committed baseline to Git before starting Phase 2.
+- [x] **Phase 2: Android USB Test Build Setup & Safe-Area Responsive Layout (Pending User Verification)**
+  - Added `SafeAreaFitter.cs` (with optional Editor notch simulator) to keep all interactive UI away from notches, punch-holes, and gesture bars while backgrounds stay full-bleed.
+  - Added `ResponsiveCanvasScaler.cs` (Match Width on tall phones like `19.5:9` / `20:9` / `21:9`, Match Height on wider tablets like `3:4`) to prevent clipping on every aspect ratio.
+  - Added `LittleChefPhase2Builder.cs` (`Little Chef/Phase 2: Apply Android & Safe Area Setup` and `Little Chef/Phase 2: Build Android Debug APK (USB Test)`) configuring Portrait lock, `com.littlechef.restaurant`, Android 8.0+ (`API 26`), ARM64, IL2CPP, ASTC, and `forceInternetPermission = false`.
+  - Confirmed `AndroidPlayer` playback engine is installed in Unity `6000.7.1f1`.
 
 ## Pending Phases
 
-- [ ] **Phase 2:** Android USB test build setup, Portrait lock, Safe Area & tall-screen responsive UI.
 - [ ] **Phase 3:** All 6 customers, order queue, forgiving patience, all 6 starter foods & stations + combos.
 - [ ] **Phase 4:** Levels 1–5 (Level 1 tutorial, Level 5 "Busy Lunch"), objectives, 1–3 stars, Result screen, 5 Achievements, versioned offline `SaveManager`.
 - [ ] **Phase 5:** Upgrade Shop (Better Stove, More Tables, Better Counter ONLY) + Decoration Mode (preview & Confirm/Cancel), fully saved.
@@ -71,8 +71,16 @@
   - `LittleChefPhase1Builder.cs` — One-click `Little Chef/Phase 1: Build Vertical Slice` builder generating folders, sprites, ScriptableObjects, prefabs, `MainMenu.unity`, `Restaurant.unity`, and Build Settings.
 - **Updated:** `PROGRESS.md`.
 
+### Phase 2
+- **Created Scripts (`LittleChefRestaurant/Assets/Scripts/UI/`):**
+  - `SafeAreaFitter.cs` — Dynamic `Screen.safeArea` fitter with optional Editor notch simulation.
+  - `ResponsiveCanvasScaler.cs` — Smart aspect switcher (Match Width for tall phones, Match Height for tablets).
+- **Created Editor Tool (`LittleChefRestaurant/Assets/Editor/`):**
+  - `LittleChefPhase2Builder.cs` — Configures Android Portrait PlayerSettings, offline hygiene (`forceInternetPermission = false`), upgrades both scenes with `SafeAreaRoot`, and builds `Builds/Android/LittleChefRestaurant_Test.apk`.
+- **Updated:** `PROGRESS.md`.
+
 ---
 
 ## Exact Next Step
 
-User runs **`Little Chef → Phase 1: Build Vertical Slice`** inside Unity, presses **Play**, and runs the Phase 1 test checklist. Once verified, commit Phase 1 to Git and begin **Phase 2** (Android USB test build setup + Portrait lock + Safe Area responsive layout).
+User runs **`Little Chef → Phase 2: Apply Android & Safe Area Setup`**, verifies tall/notched screen layouts (and optionally builds/installs the USB test APK), then approves moving to **Phase 3** (all 6 customers, FIFO order queue, forgiving patience, all 6 starter foods + 4 stations + combos).

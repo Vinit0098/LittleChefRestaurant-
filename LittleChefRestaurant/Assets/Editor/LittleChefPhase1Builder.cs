@@ -63,6 +63,19 @@ namespace LittleChefRestaurant.EditorTools
             RecipeData burgerRecipe = CreateOrUpdateBurgerRecipe(bottomBun, lettuce, tomato, cookedPatty, topBun);
             CustomerData bennyBear = CreateOrUpdateBennyBear(burgerRecipe);
 
+            // Flush newly created ScriptableObjects to disk before wiring them into prefabs/scenes.
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+
+            bottomBun = AssetDatabase.LoadAssetAtPath<IngredientData>("Assets/ScriptableObjects/Ingredients/Ingredient_BottomBun.asset");
+            lettuce = AssetDatabase.LoadAssetAtPath<IngredientData>("Assets/ScriptableObjects/Ingredients/Ingredient_Lettuce.asset");
+            tomato = AssetDatabase.LoadAssetAtPath<IngredientData>("Assets/ScriptableObjects/Ingredients/Ingredient_Tomato.asset");
+            cheese = AssetDatabase.LoadAssetAtPath<IngredientData>("Assets/ScriptableObjects/Ingredients/Ingredient_Cheese.asset");
+            cookedPatty = AssetDatabase.LoadAssetAtPath<IngredientData>("Assets/ScriptableObjects/Ingredients/Ingredient_CookedPatty.asset");
+            topBun = AssetDatabase.LoadAssetAtPath<IngredientData>("Assets/ScriptableObjects/Ingredients/Ingredient_TopBun.asset");
+            burgerRecipe = AssetDatabase.LoadAssetAtPath<RecipeData>("Assets/ScriptableObjects/Recipes/Recipe_Burger.asset");
+            bennyBear = AssetDatabase.LoadAssetAtPath<CustomerData>("Assets/ScriptableObjects/Customers/Customer_BennyBear.asset");
+
             // Reusable Prefabs
             GameObject layerPrefab = CreateAssemblyLayerPrefab();
             GameObject ingredientBtnPrefab = CreateIngredientButtonPrefab(uiFont, roundedSprite);
@@ -450,7 +463,7 @@ namespace LittleChefRestaurant.EditorTools
             // --- ASSEMBLY PLATE ---
             GameObject plateObj = CreateImageObj("AssemblyPlate", canvas.transform,
                 AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Kitchen/plate_assembly.png"),
-                new Vector2(0.5f, 0.348f), new Vector2(440f, 180f));
+                new Vector2(0.5f, 0.365f), new Vector2(480f, 195f));
             GameObject layerContainer = CreateChildUI("LayerContainer", plateObj.transform);
             Stretch(layerContainer.GetComponent<RectTransform>(), 0, 0, 0, 0);
 
@@ -458,8 +471,8 @@ namespace LittleChefRestaurant.EditorTools
             SerializedObject plateSO = new SerializedObject(plate);
             plateSO.FindProperty("layerContainer").objectReferenceValue = layerContainer.GetComponent<RectTransform>();
             plateSO.FindProperty("layerPrefab").objectReferenceValue = layerPrefab;
-            plateSO.FindProperty("baseStartY").floatValue = -16f;
-            plateSO.FindProperty("layerSize").vector2Value = new Vector2(270f, 126f);
+            plateSO.FindProperty("baseStartY").floatValue = 16f;
+            plateSO.FindProperty("layerSize").vector2Value = new Vector2(290f, 145f);
             plateSO.ApplyModifiedPropertiesWithoutUndo();
 
             // --- INGREDIENT TRAY (2 rows x 3 columns, big touch targets) ---
@@ -479,11 +492,28 @@ namespace LittleChefRestaurant.EditorTools
                 if (btnObj == null) continue;
                 btnObj.name = $"Btn_{ingredient.ingredientId}";
                 IngredientController ingCtrl = btnObj.GetComponent<IngredientController>();
-                ingCtrl.Configure(ingredient, cookingMgr);
                 SerializedObject ingSO = new SerializedObject(ingCtrl);
                 ingSO.FindProperty("ingredientData").objectReferenceValue = ingredient;
                 ingSO.FindProperty("cookingManager").objectReferenceValue = cookingMgr;
+                Image iconImg = ingSO.FindProperty("iconImage").objectReferenceValue as Image;
+                Text labelTxt = ingSO.FindProperty("labelText").objectReferenceValue as Text;
                 ingSO.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.RecordPrefabInstancePropertyModifications(ingCtrl);
+
+                if (iconImg != null && ingredient.trayIconSprite != null)
+                {
+                    iconImg.sprite = ingredient.trayIconSprite;
+                    iconImg.preserveAspect = true;
+                    EditorUtility.SetDirty(iconImg);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(iconImg);
+                }
+
+                if (labelTxt != null)
+                {
+                    labelTxt.text = ingredient.displayName;
+                    EditorUtility.SetDirty(labelTxt);
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(labelTxt);
+                }
             }
 
             // --- ACTION BUTTONS (Clear + Serve) ---

@@ -19,5 +19,5 @@ MonoBehaviour:
   requiresCooking: 0
   trayIconSprite: {fileID: 21300000, guid: d49a36c029943e148b1813dd9f3445a3, type: 3}
   assemblySprite: {fileID: 21300000, guid: d49a36c029943e148b1813dd9f3445a3, type: 3}
-  stackHeightOffset: 22
+  stackHeightOffset: 20
   fallbackTint: {r: 0.94, g: 0.26, b: 0.22, a: 1}

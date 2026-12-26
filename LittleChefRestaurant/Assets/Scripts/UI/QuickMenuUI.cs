@@ -12,10 +12,14 @@ namespace LittleChefRestaurant.UI
         [SerializeField] private GameObject panelRoot;
         [SerializeField] private Button shopButton;
         [SerializeField] private Button decorButton;
+        [SerializeField] private Button levelMapButton;
+        [SerializeField] private Button stickerBookButton;
         [SerializeField] private Button settingsButton;
         [SerializeField] private Button closeButton;
         [SerializeField] private UpgradeShopUI upgradeShopUI;
         [SerializeField] private DecorationModeUI decorationModeUI;
+        [SerializeField] private LevelMapUI levelMapUI;
+        [SerializeField] private StickerBookUI stickerBookUI;
         [SerializeField] private SettingsUI settingsUI;
 
         private bool listenersBound;
@@ -34,6 +38,8 @@ namespace LittleChefRestaurant.UI
 
             if (shopButton != null) shopButton.onClick.AddListener(HandleShopClicked);
             if (decorButton != null) decorButton.onClick.AddListener(HandleDecorClicked);
+            if (levelMapButton != null) levelMapButton.onClick.AddListener(HandleLevelMapClicked);
+            if (stickerBookButton != null) stickerBookButton.onClick.AddListener(HandleStickerBookClicked);
             if (settingsButton != null) settingsButton.onClick.AddListener(HandleSettingsClicked);
             if (closeButton != null) closeButton.onClick.AddListener(Hide);
         }
@@ -68,6 +74,18 @@ namespace LittleChefRestaurant.UI
         {
             Hide();
             if (decorationModeUI != null) decorationModeUI.Open();
+        }
+
+        private void HandleLevelMapClicked()
+        {
+            Hide();
+            if (levelMapUI != null) levelMapUI.Open();
+        }
+
+        private void HandleStickerBookClicked()
+        {
+            Hide();
+            if (stickerBookUI != null) stickerBookUI.Open();
         }
 
         private void HandleSettingsClicked()

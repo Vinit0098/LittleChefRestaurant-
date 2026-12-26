@@ -17,7 +17,8 @@ MonoBehaviour:
   idleSprite: {fileID: 21300000, guid: 7371425df576aef409e593a517d9fb3a, type: 3}
   happySprite: {fileID: 21300000, guid: 12fde2bda8bd6194aaed82179fe230d2, type: 3}
   waitingSprite: {fileID: 21300000, guid: 7371425df576aef409e593a517d9fb3a, type: 3}
-  basePatienceSeconds: 90
+  basePatienceSeconds: 95
   preferredRecipes:
   - {fileID: 11400000, guid: c3cb91b716a29794db943f8e02d51fc8, type: 2}
+  - {fileID: 11400000, guid: a2cf614649541c749896aee9d0812570, type: 2}
   bubbleTintColor: {r: 1, g: 0.98, b: 0.93, a: 1}

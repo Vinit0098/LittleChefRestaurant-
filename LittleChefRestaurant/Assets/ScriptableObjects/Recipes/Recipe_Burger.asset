@@ -23,7 +23,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b800821c292e71b4ab2a09e6210b7ee8, type: 2}
   - {fileID: 11400000, guid: aad2755b3a3011140980ad4083056f3a, type: 2}
   - {fileID: 11400000, guid: e38e12a1305966b4c931be0df5b3f678, type: 2}
+  comboSubRecipes: []
   usedStations: 0100000002000000i
   finishedSprite: {fileID: 21300000, guid: 72f89d687cc071f4993b499c41457664, type: 3}
   unlockLevelNumber: 1
-  friendlyDescription: Bottom Bun, Lettuce, Tomato, Cooked Patty, Top Bun (no cheese!).
+  friendlyDescription: Bottom Bun -> Lettuce -> Tomato -> Cooked Patty -> Top Bun (NO cheese!)

@@ -21,3 +21,6 @@ MonoBehaviour:
   assemblySprite: {fileID: 21300000, guid: 385e5d0b2f1eecf48857b6b87c9ee26b, type: 3}
   stackHeightOffset: 32
   fallbackTint: {r: 0.94, g: 0.64, b: 0.24, a: 1}
+  replacesPreviousLayers: 0
+  customLayerSize: {x: 0, y: 0}
+  customYOffset: 0

@@ -49,7 +49,19 @@ namespace LittleChefRestaurant.Cooking
         {
             ingredientData = data;
             cookingManager = manager;
+            gameObject.SetActive(data != null);
             ApplyVisuals();
+        }
+
+        public void SetReadyTint(bool needsPrepAndNotReady)
+        {
+            Image bg = GetComponent<Image>();
+            if (bg != null)
+            {
+                bg.color = needsPrepAndNotReady
+                    ? new Color(0.95f, 0.90f, 0.80f, 0.88f)
+                    : new Color(1f, 0.98f, 0.93f, 1f);
+            }
         }
 
         private void ApplyVisuals()

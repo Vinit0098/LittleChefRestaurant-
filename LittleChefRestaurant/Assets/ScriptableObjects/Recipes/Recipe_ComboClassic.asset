@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89a89ef80bb54dc46bb74205a6d0f2ae, type: 3}
+  m_Name: Recipe_ComboClassic
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Cooking.RecipeData
+  recipeId: combo_classic
+  worldId: world_1_starter
+  displayName: Classic Combo
+  baseCoinPrice: 35
+  isCombo: 1
+  requiredSteps: []
+  comboSubRecipes:
+  - {fileID: 11400000, guid: c3cb91b716a29794db943f8e02d51fc8, type: 2}
+  - {fileID: 11400000, guid: a38985570d28e8c46aa9028c8cf86ea5, type: 2}
+  - {fileID: 11400000, guid: 38973416e0e6c2247a03e8e00d9214fc, type: 2}
+  usedStations: 01000000020000000300000004000000i
+  finishedSprite: {fileID: 21300000, guid: 018c11c058973d541889d7beb9615816, type: 3}
+  unlockLevelNumber: 8
+  friendlyDescription: Burger + French Fries + Lemonade!

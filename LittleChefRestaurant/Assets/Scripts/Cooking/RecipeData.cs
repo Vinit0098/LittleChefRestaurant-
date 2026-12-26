@@ -17,11 +17,14 @@ namespace LittleChefRestaurant.Cooking
         public int baseCoinPrice = 15;
         public bool isCombo;
         public List<IngredientData> requiredSteps = new List<IngredientData>();
+        public List<RecipeData> comboSubRecipes = new List<RecipeData>();
         public List<StationType> usedStations = new List<StationType>();
         public Sprite finishedSprite;
         public int unlockLevelNumber = 1;
         [TextArea(2, 4)]
         public string friendlyDescription;
+
+        public bool HasComboItems => isCombo && comboSubRecipes != null && comboSubRecipes.Count > 0;
 
         public string GetStepDisplayName(int stepIndex)
         {

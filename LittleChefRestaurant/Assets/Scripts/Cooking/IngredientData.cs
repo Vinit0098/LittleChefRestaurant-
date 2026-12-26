@@ -18,5 +18,10 @@ namespace LittleChefRestaurant.Cooking
         public Sprite assemblySprite;
         public float stackHeightOffset = 28f;
         public Color fallbackTint = Color.white;
+
+        [Header("Optional Assembly Override (e.g. Drinks)")]
+        public bool replacesPreviousLayers;
+        public Vector2 customLayerSize = Vector2.zero;
+        public float customYOffset;
     }
 }

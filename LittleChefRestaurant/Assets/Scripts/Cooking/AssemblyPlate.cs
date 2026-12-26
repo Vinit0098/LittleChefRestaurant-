@@ -7,12 +7,13 @@ namespace LittleChefRestaurant.Cooking
 {
     /// <summary>
     /// Visually stacks added ingredients onto the prep/assembly plate with snap/bounce animation.
+    /// Supports smooth in-place replacement for container dishes like Lemonade (zero overlapping cups!).
     /// </summary>
     public class AssemblyPlate : MonoBehaviour
     {
         [SerializeField] private RectTransform layerContainer;
         [SerializeField] private GameObject layerPrefab;
-        [SerializeField] private float baseStartY = -28f;
+        [SerializeField] private float baseStartY = 16f;
         [SerializeField] private Vector2 layerSize = new Vector2(280f, 130f);
 
         private readonly List<GameObject> spawnedLayers = new List<GameObject>();
@@ -23,6 +24,39 @@ namespace LittleChefRestaurant.Cooking
             if (ingredient == null || layerContainer == null)
             {
                 return;
+            }
+
+            Vector2 size = ingredient.customLayerSize != Vector2.zero ? ingredient.customLayerSize : layerSize;
+            Vector2 targetPos = new Vector2(
+                0f,
+                ingredient.replacesPreviousLayers
+                    ? baseStartY + ingredient.customYOffset
+                    : baseStartY + currentStackHeight + ingredient.customYOffset
+            );
+
+            // Smooth in-place cup upgrade (Cup -> Cup w/ Lemon & Ice -> Full Lemonade)!
+            if (ingredient.replacesPreviousLayers && spawnedLayers.Count > 0)
+            {
+                GameObject existing = spawnedLayers[spawnedLayers.Count - 1];
+                if (existing != null)
+                {
+                    existing.name = $"Layer_{stepIndex}_{ingredient.ingredientId}";
+                    Image exImg = existing.GetComponent<Image>();
+                    if (exImg != null)
+                    {
+                        exImg.sprite = ingredient.assemblySprite != null ? ingredient.assemblySprite : ingredient.trayIconSprite;
+                        exImg.color = exImg.sprite != null ? Color.white : ingredient.fallbackTint;
+                        exImg.preserveAspect = true;
+                        exImg.raycastTarget = false;
+                    }
+
+                    RectTransform exRt = existing.GetComponent<RectTransform>();
+                    exRt.sizeDelta = size;
+                    exRt.anchoredPosition = targetPos;
+                    existing.transform.SetAsLastSibling();
+                    StartCoroutine(InPlacePopRoutine(exRt, targetPos));
+                    return;
+                }
             }
 
             GameObject layerObj;
@@ -50,14 +84,18 @@ namespace LittleChefRestaurant.Cooking
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = layerSize;
+            rt.sizeDelta = size;
 
-            float targetY = baseStartY + currentStackHeight;
-            currentStackHeight += ingredient.stackHeightOffset;
+            if (!ingredient.replacesPreviousLayers)
+            {
+                currentStackHeight += ingredient.stackHeightOffset;
+            }
             layerObj.transform.SetAsLastSibling();
 
             spawnedLayers.Add(layerObj);
-            StartCoroutine(BounceInRoutine(rt, new Vector2(0f, targetY)));
+            StartCoroutine(ingredient.replacesPreviousLayers
+                ? InPlacePopRoutine(rt, targetPos)
+                : BounceInRoutine(rt, targetPos));
         }
 
         public void ClearPlate()
@@ -73,6 +111,41 @@ namespace LittleChefRestaurant.Cooking
 
             spawnedLayers.Clear();
             currentStackHeight = 0f;
+        }
+
+        private IEnumerator InPlacePopRoutine(RectTransform target, Vector2 targetPos)
+        {
+            if (target == null) yield break;
+            target.anchoredPosition = targetPos;
+
+            float elapsed = 0f;
+            const float duration = 0.24f;
+            while (elapsed < duration)
+            {
+                if (target == null) yield break;
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / duration);
+                // Smooth squash-and-stretch elastic settle
+                float s;
+                if (t < 0.45f)
+                {
+                    s = Mathf.Lerp(0.88f, 1.12f, t / 0.45f);
+                }
+                else
+                {
+                    s = Mathf.Lerp(1.12f, 1f, (t - 0.45f) / 0.55f);
+                }
+
+                float sx = 1f + (s - 1f) * 0.7f;
+                target.localScale = new Vector3(sx, s, 1f);
+                yield return null;
+            }
+
+            if (target != null)
+            {
+                target.localScale = Vector3.one;
+                target.anchoredPosition = targetPos;
+            }
         }
 
         private IEnumerator BounceInRoutine(RectTransform target, Vector2 targetPos)

@@ -192,10 +192,12 @@ namespace LittleChefRestaurant.Cooking
                     }
                     else if (stationMode == StationMode.FryerBubble)
                     {
+                        if (AudioManager.Instance != null) AudioManager.Instance.PlaySizzle();
                         GameEvents.RaiseHintRequested("Frying golden crispy fries!");
                     }
                     else
                     {
+                        if (AudioManager.Instance != null) AudioManager.Instance.PlaySizzle();
                         GameEvents.RaiseHintRequested($"Cooking {itemDisplayName} on the Stove!");
                     }
                     break;

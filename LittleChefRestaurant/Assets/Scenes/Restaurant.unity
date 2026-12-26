@@ -607,6 +607,7 @@ GameObject:
   - component: {fileID: 58072455}
   - component: {fileID: 58072454}
   - component: {fileID: 58072456}
+  - component: {fileID: 58072457}
   m_Layer: 0
   m_Name: DecorOpt_5
   m_TagString: Untagged
@@ -719,6 +720,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &58072457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58072452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &66571620
 GameObject:
   m_ObjectHideFlags: 0
@@ -811,6 +824,7 @@ GameObject:
   - component: {fileID: 68085379}
   - component: {fileID: 68085380}
   - component: {fileID: 68085381}
+  - component: {fileID: 68085382}
   m_Layer: 0
   m_Name: MusicBtn
   m_TagString: Untagged
@@ -921,6 +935,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &68085382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 68085377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &84038286
 GameObject:
   m_ObjectHideFlags: 0
@@ -1169,6 +1195,7 @@ GameObject:
   - component: {fileID: 109482503}
   - component: {fileID: 109482502}
   - component: {fileID: 109482505}
+  - component: {fileID: 109482506}
   m_Layer: 0
   m_Name: BuyButton
   m_TagString: Untagged
@@ -1279,6 +1306,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &109482506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109482501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &114601011
 GameObject:
   m_ObjectHideFlags: 0
@@ -1291,6 +1330,7 @@ GameObject:
   - component: {fileID: 114601015}
   - component: {fileID: 114601014}
   - component: {fileID: 114601013}
+  - component: {fileID: 114601016}
   m_Layer: 0
   m_Name: ActionButton
   m_TagString: Untagged
@@ -1401,6 +1441,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 114601011}
   m_CullTransparentMesh: 1
+--- !u!114 &114601016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114601011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &120627403
 GameObject:
   m_ObjectHideFlags: 0
@@ -2573,6 +2625,62 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 230201654}
   m_CullTransparentMesh: 1
+--- !u!1 &230573595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 230573596}
+  - component: {fileID: 230573597}
+  m_Layer: 0
+  m_Name: JuiceFXLayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &230573596
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230573595}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1403167217}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &230573597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230573595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d7028e7eef74314190130f9921b940d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.JuiceFXController
+  fxLayer: {fileID: 230573596}
+  coinTargetRect: {fileID: 1854152824}
+  plateOriginRect: {fileID: 379307901}
+  coinSprite: {fileID: 21300000, guid: 75742172c7fd13841a4fec8914a85426, type: 3}
+  heartSprite: {fileID: 21300000, guid: b19ff1edd38b1374596895193f0cf92c, type: 3}
+  sparkleSprite: {fileID: 21300000, guid: d5f1e09954d753e4eb2ddf30b4be9690, type: 3}
+  steamSprite: {fileID: 21300000, guid: 77546d388ab3aa246a7292904eaa8be7, type: 3}
 --- !u!1 &234813573
 GameObject:
   m_ObjectHideFlags: 0
@@ -2585,6 +2693,7 @@ GameObject:
   - component: {fileID: 234813576}
   - component: {fileID: 234813575}
   - component: {fileID: 234813574}
+  - component: {fileID: 234813578}
   m_Layer: 0
   m_Name: CloseQuickMenu
   m_TagString: Untagged
@@ -2695,6 +2804,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 280, y: 62}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &234813578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234813573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &250916905
 GameObject:
   m_ObjectHideFlags: 0
@@ -2789,6 +2910,7 @@ GameObject:
   - component: {fileID: 252369863}
   - component: {fileID: 252369862}
   - component: {fileID: 252369861}
+  - component: {fileID: 252369866}
   m_Layer: 0
   m_Name: Seat_2
   m_TagString: Untagged
@@ -2937,6 +3059,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &252369866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252369859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &259090467
 GameObject:
   m_ObjectHideFlags: 0
@@ -3347,6 +3481,7 @@ GameObject:
   - component: {fileID: 281715780}
   - component: {fileID: 281715781}
   - component: {fileID: 281715782}
+  - component: {fileID: 281715783}
   m_Layer: 0
   m_Name: ServeButton
   m_TagString: Untagged
@@ -3457,6 +3592,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &281715783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 281715778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &281963897
 GameObject:
   m_ObjectHideFlags: 0
@@ -3469,6 +3616,7 @@ GameObject:
   - component: {fileID: 281963900}
   - component: {fileID: 281963899}
   - component: {fileID: 281963901}
+  - component: {fileID: 281963902}
   m_Layer: 0
   m_Name: DecorOpt_3
   m_TagString: Untagged
@@ -3581,6 +3729,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &281963902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 281963897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &292056672
 GameObject:
   m_ObjectHideFlags: 0
@@ -3833,6 +3993,7 @@ GameObject:
   - component: {fileID: 307973995}
   - component: {fileID: 307973994}
   - component: {fileID: 307973996}
+  - component: {fileID: 307973997}
   m_Layer: 0
   m_Name: DecorOpt_0
   m_TagString: Untagged
@@ -3945,6 +4106,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &307973997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307973992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &313363789
 GameObject:
   m_ObjectHideFlags: 0
@@ -3957,6 +4130,7 @@ GameObject:
   - component: {fileID: 313363792}
   - component: {fileID: 313363791}
   - component: {fileID: 313363793}
+  - component: {fileID: 313363794}
   m_Layer: 0
   m_Name: MenuButton
   m_TagString: Untagged
@@ -4067,6 +4241,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &313363794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 313363789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &314624474
 GameObject:
   m_ObjectHideFlags: 0
@@ -4251,6 +4437,7 @@ GameObject:
   - component: {fileID: 342148100}
   - component: {fileID: 342148099}
   - component: {fileID: 342148101}
+  - component: {fileID: 342148102}
   m_Layer: 0
   m_Name: MotionBtn
   m_TagString: Untagged
@@ -4361,6 +4548,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &342148102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 342148097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &361692927
 GameObject:
   m_ObjectHideFlags: 0
@@ -4526,6 +4725,7 @@ GameObject:
   - component: {fileID: 368911136}
   - component: {fileID: 368911137}
   - component: {fileID: 368911138}
+  - component: {fileID: 368911139}
   m_Layer: 0
   m_Name: Tab_Stove
   m_TagString: Untagged
@@ -4637,6 +4837,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &368911139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 368911134}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &369085163
 GameObject:
   m_ObjectHideFlags: 0
@@ -5059,6 +5271,7 @@ GameObject:
   - component: {fileID: 424649953}
   - component: {fileID: 424649954}
   - component: {fileID: 424649955}
+  - component: {fileID: 424649956}
   m_Layer: 0
   m_Name: Tab_Fryer
   m_TagString: Untagged
@@ -5170,6 +5383,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &424649956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424649951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &439296062
 GameObject:
   m_ObjectHideFlags: 0
@@ -6170,6 +6395,7 @@ GameObject:
   - component: {fileID: 527072197}
   - component: {fileID: 527072198}
   - component: {fileID: 527072199}
+  - component: {fileID: 527072200}
   m_Layer: 0
   m_Name: BuyButton
   m_TagString: Untagged
@@ -6280,6 +6506,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &527072200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527072195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &533090749
 GameObject:
   m_ObjectHideFlags: 0
@@ -6608,6 +6846,7 @@ GameObject:
   - component: {fileID: 546472591}
   - component: {fileID: 546472590}
   - component: {fileID: 546472592}
+  - component: {fileID: 546472593}
   m_Layer: 0
   m_Name: DecorOpt_9
   m_TagString: Untagged
@@ -6720,6 +6959,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &546472593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 546472588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &552883056
 GameObject:
   m_ObjectHideFlags: 0
@@ -7046,6 +7297,7 @@ GameObject:
   - component: {fileID: 565975867}
   - component: {fileID: 565975866}
   - component: {fileID: 565975868}
+  - component: {fileID: 565975869}
   m_Layer: 0
   m_Name: CloseButton
   m_TagString: Untagged
@@ -7156,6 +7408,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &565975869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565975864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &566022124
 GameObject:
   m_ObjectHideFlags: 0
@@ -7262,6 +7526,7 @@ GameObject:
   - component: {fileID: 589227138}
   - component: {fileID: 589227139}
   - component: {fileID: 589227140}
+  - component: {fileID: 589227141}
   m_Layer: 0
   m_Name: SfxBtn
   m_TagString: Untagged
@@ -7372,6 +7637,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &589227141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589227136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &608481147
 GameObject:
   m_ObjectHideFlags: 0
@@ -7463,6 +7740,7 @@ GameObject:
   - component: {fileID: 613329250}
   - component: {fileID: 613329251}
   - component: {fileID: 613329252}
+  - component: {fileID: 613329253}
   m_Layer: 0
   m_Name: Tab_Drinks
   m_TagString: Untagged
@@ -7574,6 +7852,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &613329253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 613329248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &620867847
 GameObject:
   m_ObjectHideFlags: 0
@@ -7703,6 +7993,7 @@ GameObject:
   - component: {fileID: 628339682}
   - component: {fileID: 628339681}
   - component: {fileID: 628339680}
+  - component: {fileID: 628339684}
   m_Layer: 0
   m_Name: MenuButton
   m_TagString: Untagged
@@ -7813,6 +8104,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 280, y: 82}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &628339684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 628339679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &629237391
 GameObject:
   m_ObjectHideFlags: 0
@@ -8328,6 +8631,7 @@ GameObject:
   - component: {fileID: 671846342}
   - component: {fileID: 671846343}
   - component: {fileID: 671846344}
+  - component: {fileID: 671846345}
   m_Layer: 0
   m_Name: BuyButton
   m_TagString: Untagged
@@ -8438,6 +8742,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &671846345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671846340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1001 &687812005
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8537,7 +8853,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 687812009}
   m_SourcePrefab: {fileID: 100100000, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
 --- !u!224 &687812006 stripped
 RectTransform:
@@ -8549,12 +8868,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5396629260132155640, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
   m_PrefabInstance: {fileID: 687812005}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 687812008}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3fb37429c90e304aaa31560400bcbf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Cooking.IngredientController
+--- !u!1 &687812008 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+  m_PrefabInstance: {fileID: 687812005}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &687812009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 687812008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &716015899
 GameObject:
   m_ObjectHideFlags: 0
@@ -9462,6 +9798,7 @@ GameObject:
   - component: {fileID: 823548458}
   - component: {fileID: 823548457}
   - component: {fileID: 823548459}
+  - component: {fileID: 823548460}
   m_Layer: 0
   m_Name: Btn_Add100
   m_TagString: Untagged
@@ -9572,6 +9909,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &823548460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823548455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &823692263
 GameObject:
   m_ObjectHideFlags: 0
@@ -9887,6 +10236,31 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 715b2b36d41fabf49aa646e3ada1d50e, type: 2}
   - {fileID: 11400000, guid: 18a7c75be1dad2046ab790395d798ae2, type: 2}
   - {fileID: 11400000, guid: 5c30f05aebe36e64db5c40424b6485f9, type: 2}
+  - {fileID: 11400000, guid: 0d3076458c19f76479c3de98b36e052c, type: 2}
+  - {fileID: 11400000, guid: ab870e865ea1878408daf83ff7acb040, type: 2}
+  - {fileID: 11400000, guid: ce91021703ab9ab4aae1f4598d23e9a5, type: 2}
+  - {fileID: 11400000, guid: 6c123737c888cb84e896d9c4a4f66e48, type: 2}
+  - {fileID: 11400000, guid: 47e9f97ed60813b4f9d2baeaeebb5497, type: 2}
+  - {fileID: 11400000, guid: 8b310a36e76c9014786ad5f97c5989f7, type: 2}
+  - {fileID: 11400000, guid: 400ac5fae22804040a763a39d69cda19, type: 2}
+  - {fileID: 11400000, guid: 01655bd81d9dd6446b0038b888444435, type: 2}
+  - {fileID: 11400000, guid: 714acf348b1455e49ac35b2aeb54cd11, type: 2}
+  - {fileID: 11400000, guid: 9650b345629c3274cbb2962524e496ff, type: 2}
+  - {fileID: 11400000, guid: 91fd1be734e667d4bb3082045987e34c, type: 2}
+  - {fileID: 11400000, guid: a2d367b6b3390b84f94b982d557f381a, type: 2}
+  - {fileID: 11400000, guid: 69855e0e0da36214a819d23b979bf12a, type: 2}
+  - {fileID: 11400000, guid: 6cbee3f69b0fd4c4a97cd4bb6b4882b7, type: 2}
+  - {fileID: 11400000, guid: f744cfff66fc7b64f822fcabd9be55ad, type: 2}
+  - {fileID: 11400000, guid: be54c3e62fa944041814e74fbed07b59, type: 2}
+  - {fileID: 11400000, guid: 182675ea61bed864bb7d722dac62c007, type: 2}
+  - {fileID: 11400000, guid: 42b31d0d2866a9f478ff12781b877be9, type: 2}
+  - {fileID: 11400000, guid: 7d86f27e418fb17488adcd24d9365352, type: 2}
+  - {fileID: 11400000, guid: 49d9fc9f2430c6848a158decf97d2739, type: 2}
+  - {fileID: 11400000, guid: fa5938967d1187c4bbe727e2e3a21647, type: 2}
+  - {fileID: 11400000, guid: 473ecaaab1a219147ad4ee38c0ae8889, type: 2}
+  - {fileID: 11400000, guid: 2b47fb3a39ff6cc48891fe80036da570, type: 2}
+  - {fileID: 11400000, guid: 754a526076f99df4f958fae06bf7678d, type: 2}
+  - {fileID: 11400000, guid: 91cb35bc9b22917449906ebaaddf0ea3, type: 2}
 --- !u!114 &825372735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10063,6 +10437,7 @@ GameObject:
   - component: {fileID: 843616507}
   - component: {fileID: 843616506}
   - component: {fileID: 843616508}
+  - component: {fileID: 843616509}
   m_Layer: 0
   m_Name: DecorOpt_4
   m_TagString: Untagged
@@ -10175,6 +10550,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &843616509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 843616504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &846233600
 GameObject:
   m_ObjectHideFlags: 0
@@ -10802,6 +11189,7 @@ GameObject:
   - component: {fileID: 908813470}
   - component: {fileID: 908813469}
   - component: {fileID: 908813471}
+  - component: {fileID: 908813472}
   m_Layer: 0
   m_Name: MenuDecorButton
   m_TagString: Untagged
@@ -10913,6 +11301,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &908813472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 908813467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &915519286
 GameObject:
   m_ObjectHideFlags: 0
@@ -11402,7 +11802,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 924116774}
   m_SourcePrefab: {fileID: 100100000, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
 --- !u!224 &924116771 stripped
 RectTransform:
@@ -11414,12 +11817,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5396629260132155640, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
   m_PrefabInstance: {fileID: 924116770}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 924116773}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3fb37429c90e304aaa31560400bcbf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Cooking.IngredientController
+--- !u!1 &924116773 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+  m_PrefabInstance: {fileID: 924116770}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &924116774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 924116773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &937714309
 GameObject:
   m_ObjectHideFlags: 0
@@ -11856,6 +12276,7 @@ GameObject:
   - component: {fileID: 995505701}
   - component: {fileID: 995505700}
   - component: {fileID: 995505699}
+  - component: {fileID: 995505704}
   m_Layer: 0
   m_Name: Seat_1
   m_TagString: Untagged
@@ -12004,6 +12425,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &995505704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 995505697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1007296292
 GameObject:
   m_ObjectHideFlags: 0
@@ -12092,6 +12525,7 @@ GameObject:
   - component: {fileID: 1017988042}
   - component: {fileID: 1017988043}
   - component: {fileID: 1017988044}
+  - component: {fileID: 1017988045}
   m_Layer: 0
   m_Name: Tab_Counter
   m_TagString: Untagged
@@ -12203,6 +12637,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1017988045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017988040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1026466852
 GameObject:
   m_ObjectHideFlags: 0
@@ -12382,7 +12828,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1054217867}
   m_SourcePrefab: {fileID: 100100000, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
 --- !u!224 &1054217864 stripped
 RectTransform:
@@ -12394,12 +12843,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5396629260132155640, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
   m_PrefabInstance: {fileID: 1054217863}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1054217866}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3fb37429c90e304aaa31560400bcbf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Cooking.IngredientController
+--- !u!1 &1054217866 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+  m_PrefabInstance: {fileID: 1054217863}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1054217867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054217866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1055545407
 GameObject:
   m_ObjectHideFlags: 0
@@ -12412,6 +12878,7 @@ GameObject:
   - component: {fileID: 1055545410}
   - component: {fileID: 1055545409}
   - component: {fileID: 1055545411}
+  - component: {fileID: 1055545412}
   m_Layer: 0
   m_Name: Btn_PrevLv
   m_TagString: Untagged
@@ -12522,6 +12989,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1055545412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1055545407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1056312829
 GameObject:
   m_ObjectHideFlags: 0
@@ -13316,6 +13795,7 @@ GameObject:
   - component: {fileID: 1126134093}
   - component: {fileID: 1126134092}
   - component: {fileID: 1126134091}
+  - component: {fileID: 1126134095}
   m_Layer: 0
   m_Name: ClearPlateButton
   m_TagString: Untagged
@@ -13426,6 +13906,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 340, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1126134095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1126134090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1134135484
 GameObject:
   m_ObjectHideFlags: 0
@@ -13594,6 +14086,7 @@ GameObject:
   - component: {fileID: 1147137656}
   - component: {fileID: 1147137655}
   - component: {fileID: 1147137657}
+  - component: {fileID: 1147137658}
   m_Layer: 0
   m_Name: MenuSettingsButton
   m_TagString: Untagged
@@ -13704,6 +14197,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1147137658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147137653}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1147233853
 GameObject:
   m_ObjectHideFlags: 0
@@ -14140,6 +14645,7 @@ GameObject:
   - component: {fileID: 1182543209}
   - component: {fileID: 1182543208}
   - component: {fileID: 1182543210}
+  - component: {fileID: 1182543211}
   m_Layer: 0
   m_Name: ParentBtn
   m_TagString: Untagged
@@ -14250,6 +14756,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1182543211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1182543206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1197092107
 GameObject:
   m_ObjectHideFlags: 0
@@ -14429,7 +14947,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1200963987}
   m_SourcePrefab: {fileID: 100100000, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
 --- !u!224 &1200963984 stripped
 RectTransform:
@@ -14441,12 +14962,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5396629260132155640, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
   m_PrefabInstance: {fileID: 1200963983}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1200963986}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3fb37429c90e304aaa31560400bcbf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Cooking.IngredientController
+--- !u!1 &1200963986 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+  m_PrefabInstance: {fileID: 1200963983}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1200963987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200963986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!114 &1213917070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15576,6 +16114,7 @@ GameObject:
   - component: {fileID: 1232807417}
   - component: {fileID: 1232807416}
   - component: {fileID: 1232807419}
+  - component: {fileID: 1232807420}
   m_Layer: 0
   m_Name: QueueCard_1
   m_TagString: Untagged
@@ -15705,6 +16244,18 @@ MonoBehaviour:
   foodIconImage: {fileID: 814146201}
   patienceFillImage: {fileID: 917108134}
   rewardText: {fileID: 22241141}
+--- !u!114 &1232807420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232807414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!114 &1247721813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16297,6 +16848,7 @@ GameObject:
   - component: {fileID: 1286851828}
   - component: {fileID: 1286851827}
   - component: {fileID: 1286851829}
+  - component: {fileID: 1286851830}
   m_Layer: 0
   m_Name: Btn_ZeroCoins
   m_TagString: Untagged
@@ -16407,6 +16959,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1286851830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286851825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1290840202
 GameObject:
   m_ObjectHideFlags: 0
@@ -17240,6 +17804,7 @@ GameObject:
   - component: {fileID: 1366626432}
   - component: {fileID: 1366626431}
   - component: {fileID: 1366626430}
+  - component: {fileID: 1366626433}
   m_Layer: 0
   m_Name: QuickMenuButton
   m_TagString: Untagged
@@ -17362,6 +17927,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1366626428}
   m_CullTransparentMesh: 1
+--- !u!114 &1366626433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1366626428}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1375110014
 GameObject:
   m_ObjectHideFlags: 0
@@ -17374,6 +17951,7 @@ GameObject:
   - component: {fileID: 1375110017}
   - component: {fileID: 1375110016}
   - component: {fileID: 1375110018}
+  - component: {fileID: 1375110019}
   m_Layer: 0
   m_Name: Btn_Close
   m_TagString: Untagged
@@ -17484,6 +18062,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1375110019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375110014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1403167211
 GameObject:
   m_ObjectHideFlags: 0
@@ -17671,6 +18261,7 @@ RectTransform:
   - {fileID: 493343344}
   - {fileID: 1270012160}
   - {fileID: 1723210813}
+  - {fileID: 230573596}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -17771,6 +18362,7 @@ GameObject:
   - component: {fileID: 1409453004}
   - component: {fileID: 1409453003}
   - component: {fileID: 1409453006}
+  - component: {fileID: 1409453007}
   m_Layer: 0
   m_Name: QueueCard_0
   m_TagString: Untagged
@@ -17900,6 +18492,18 @@ MonoBehaviour:
   foodIconImage: {fileID: 453603812}
   patienceFillImage: {fileID: 392889849}
   rewardText: {fileID: 198025722}
+--- !u!114 &1409453007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1409453001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1413677030
 GameObject:
   m_ObjectHideFlags: 0
@@ -18152,6 +18756,7 @@ GameObject:
   - component: {fileID: 1436091051}
   - component: {fileID: 1436091050}
   - component: {fileID: 1436091049}
+  - component: {fileID: 1436091053}
   m_Layer: 0
   m_Name: CloseButton
   m_TagString: Untagged
@@ -18262,6 +18867,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 300, y: 84}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1436091053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1436091048}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1436235508
 GameObject:
   m_ObjectHideFlags: 0
@@ -18378,6 +18995,7 @@ GameObject:
   - component: {fileID: 1438953252}
   - component: {fileID: 1438953251}
   - component: {fileID: 1438953253}
+  - component: {fileID: 1438953254}
   m_Layer: 0
   m_Name: NextLevelButton
   m_TagString: Untagged
@@ -18488,6 +19106,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1438953254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1438953249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1445061193
 GameObject:
   m_ObjectHideFlags: 0
@@ -18632,7 +19262,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 42
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -18740,6 +19370,7 @@ GameObject:
   - component: {fileID: 1462587936}
   - component: {fileID: 1462587935}
   - component: {fileID: 1462587937}
+  - component: {fileID: 1462587938}
   m_Layer: 0
   m_Name: DecorOpt_6
   m_TagString: Untagged
@@ -18852,6 +19483,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1462587938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462587933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1476029522
 GameObject:
   m_ObjectHideFlags: 0
@@ -19022,6 +19665,7 @@ GameObject:
   - component: {fileID: 1496919145}
   - component: {fileID: 1496919146}
   - component: {fileID: 1496919147}
+  - component: {fileID: 1496919148}
   m_Layer: 0
   m_Name: ConfirmButton
   m_TagString: Untagged
@@ -19132,6 +19776,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1496919148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496919143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1507852823
 GameObject:
   m_ObjectHideFlags: 0
@@ -19146,6 +19802,7 @@ GameObject:
   - component: {fileID: 1507852827}
   - component: {fileID: 1507852826}
   - component: {fileID: 1507852825}
+  - component: {fileID: 1507852830}
   m_Layer: 0
   m_Name: Seat_0
   m_TagString: Untagged
@@ -19294,6 +19951,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1507852830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1507852823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1537077435
 GameObject:
   m_ObjectHideFlags: 0
@@ -19458,6 +20127,7 @@ GameObject:
   - component: {fileID: 1537749664}
   - component: {fileID: 1537749663}
   - component: {fileID: 1537749665}
+  - component: {fileID: 1537749666}
   m_Layer: 0
   m_Name: Btn_NextLv
   m_TagString: Untagged
@@ -19568,6 +20238,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1537749666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1537749661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1541594446
 GameObject:
   m_ObjectHideFlags: 0
@@ -19780,6 +20462,7 @@ GameObject:
   - component: {fileID: 1548237428}
   - component: {fileID: 1548237427}
   - component: {fileID: 1548237426}
+  - component: {fileID: 1548237429}
   m_Layer: 0
   m_Name: DevModButton
   m_TagString: Untagged
@@ -19902,6 +20585,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1548237424}
   m_CullTransparentMesh: 1
+--- !u!114 &1548237429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1548237424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1548944736
 GameObject:
   m_ObjectHideFlags: 0
@@ -19990,6 +20685,7 @@ GameObject:
   - component: {fileID: 1558799560}
   - component: {fileID: 1558799559}
   - component: {fileID: 1558799558}
+  - component: {fileID: 1558799562}
   m_Layer: 0
   m_Name: Btn_ResetSave
   m_TagString: Untagged
@@ -20100,6 +20796,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 690, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1558799562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558799557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1581188771
 GameObject:
   m_ObjectHideFlags: 0
@@ -20112,6 +20820,7 @@ GameObject:
   - component: {fileID: 1581188775}
   - component: {fileID: 1581188774}
   - component: {fileID: 1581188773}
+  - component: {fileID: 1581188776}
   m_Layer: 0
   m_Name: ActionButton
   m_TagString: Untagged
@@ -20222,6 +20931,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1581188771}
   m_CullTransparentMesh: 1
+--- !u!114 &1581188776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581188771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1586978021
 GameObject:
   m_ObjectHideFlags: 0
@@ -20549,6 +21270,7 @@ GameObject:
   - component: {fileID: 1611731728}
   - component: {fileID: 1611731727}
   - component: {fileID: 1611731726}
+  - component: {fileID: 1611731730}
   m_Layer: 0
   m_Name: CloseBtn
   m_TagString: Untagged
@@ -20659,6 +21381,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 280, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1611731730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1611731725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1626717243
 GameObject:
   m_ObjectHideFlags: 0
@@ -20831,6 +21565,7 @@ GameObject:
   - component: {fileID: 1637669322}
   - component: {fileID: 1637669321}
   - component: {fileID: 1637669323}
+  - component: {fileID: 1637669324}
   m_Layer: 0
   m_Name: DecorOpt_1
   m_TagString: Untagged
@@ -20943,6 +21678,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1637669324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1637669319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1644000892
 GameObject:
   m_ObjectHideFlags: 0
@@ -20955,6 +21702,7 @@ GameObject:
   - component: {fileID: 1644000895}
   - component: {fileID: 1644000894}
   - component: {fileID: 1644000896}
+  - component: {fileID: 1644000897}
   m_Layer: 0
   m_Name: Btn_Add500
   m_TagString: Untagged
@@ -21065,6 +21813,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1644000897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644000892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1652714373
 GameObject:
   m_ObjectHideFlags: 0
@@ -22099,7 +22859,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1717007972}
   m_SourcePrefab: {fileID: 100100000, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
 --- !u!224 &1717007969 stripped
 RectTransform:
@@ -22111,12 +22874,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5396629260132155640, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
   m_PrefabInstance: {fileID: 1717007968}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1717007971}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3fb37429c90e304aaa31560400bcbf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Cooking.IngredientController
+--- !u!1 &1717007971 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+  m_PrefabInstance: {fileID: 1717007968}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1717007972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1717007971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1719139871
 GameObject:
   m_ObjectHideFlags: 0
@@ -22390,6 +23170,7 @@ GameObject:
   - component: {fileID: 1748658100}
   - component: {fileID: 1748658099}
   - component: {fileID: 1748658101}
+  - component: {fileID: 1748658102}
   m_Layer: 0
   m_Name: CancelButton
   m_TagString: Untagged
@@ -22500,6 +23281,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1748658102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748658097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1760340737
 GameObject:
   m_ObjectHideFlags: 0
@@ -22668,6 +23461,7 @@ GameObject:
   - component: {fileID: 1778073726}
   - component: {fileID: 1778073725}
   - component: {fileID: 1778073727}
+  - component: {fileID: 1778073728}
   m_Layer: 0
   m_Name: ReplayButton
   m_TagString: Untagged
@@ -22778,6 +23572,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1778073728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778073723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!114 &1780047084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22896,6 +23702,7 @@ GameObject:
   - component: {fileID: 1801381070}
   - component: {fileID: 1801381069}
   - component: {fileID: 1801381071}
+  - component: {fileID: 1801381072}
   m_Layer: 0
   m_Name: DecorOpt_8
   m_TagString: Untagged
@@ -23008,6 +23815,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1801381072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801381067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1815907146
 GameObject:
   m_ObjectHideFlags: 0
@@ -23180,6 +23999,7 @@ GameObject:
   - component: {fileID: 1831992120}
   - component: {fileID: 1831992119}
   - component: {fileID: 1831992121}
+  - component: {fileID: 1831992122}
   m_Layer: 0
   m_Name: Btn_InstantReady
   m_TagString: Untagged
@@ -23290,6 +24110,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1831992122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1831992117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1838224391
 GameObject:
   m_ObjectHideFlags: 0
@@ -23614,6 +24446,7 @@ GameObject:
   - component: {fileID: 1847060806}
   - component: {fileID: 1847060805}
   - component: {fileID: 1847060804}
+  - component: {fileID: 1847060807}
   m_Layer: 0
   m_Name: ActionButton
   m_TagString: Untagged
@@ -23724,6 +24557,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1847060802}
   m_CullTransparentMesh: 1
+--- !u!114 &1847060807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847060802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1847948921
 GameObject:
   m_ObjectHideFlags: 0
@@ -24098,6 +24943,7 @@ GameObject:
   - component: {fileID: 1854688490}
   - component: {fileID: 1854688489}
   - component: {fileID: 1854688488}
+  - component: {fileID: 1854688491}
   m_Layer: 0
   m_Name: ActionButton
   m_TagString: Untagged
@@ -24208,6 +25054,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1854688486}
   m_CullTransparentMesh: 1
+--- !u!114 &1854688491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854688486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1857571971
 GameObject:
   m_ObjectHideFlags: 0
@@ -24257,6 +25115,7 @@ GameObject:
   - component: {fileID: 1859806475}
   - component: {fileID: 1859806474}
   - component: {fileID: 1859806476}
+  - component: {fileID: 1859806477}
   m_Layer: 0
   m_Name: DecorOpt_2
   m_TagString: Untagged
@@ -24369,6 +25228,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1859806477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859806472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1880467741
 GameObject:
   m_ObjectHideFlags: 0
@@ -24461,6 +25332,7 @@ GameObject:
   - component: {fileID: 1901984512}
   - component: {fileID: 1901984511}
   - component: {fileID: 1901984513}
+  - component: {fileID: 1901984514}
   m_Layer: 0
   m_Name: DecorOpt_7
   m_TagString: Untagged
@@ -24573,6 +25445,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1901984514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1901984509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1903955085
 GameObject:
   m_ObjectHideFlags: 0
@@ -24826,6 +25710,7 @@ GameObject:
   - component: {fileID: 1919447434}
   - component: {fileID: 1919447433}
   - component: {fileID: 1919447436}
+  - component: {fileID: 1919447437}
   m_Layer: 0
   m_Name: QueueCard_2
   m_TagString: Untagged
@@ -24955,6 +25840,18 @@ MonoBehaviour:
   foodIconImage: {fileID: 522987180}
   patienceFillImage: {fileID: 1266996663}
   rewardText: {fileID: 1628772386}
+--- !u!114 &1919447437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1919447431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1923411150
 GameObject:
   m_ObjectHideFlags: 0
@@ -24967,6 +25864,7 @@ GameObject:
   - component: {fileID: 1923411153}
   - component: {fileID: 1923411152}
   - component: {fileID: 1923411154}
+  - component: {fileID: 1923411155}
   m_Layer: 0
   m_Name: MenuShopButton
   m_TagString: Untagged
@@ -25078,6 +25976,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1923411155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1923411150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1926002948
 GameObject:
   m_ObjectHideFlags: 0
@@ -25249,6 +26159,7 @@ GameObject:
   - component: {fileID: 1932892534}
   - component: {fileID: 1932892533}
   - component: {fileID: 1932892535}
+  - component: {fileID: 1932892536}
   m_Layer: 0
   m_Name: ResetBtn
   m_TagString: Untagged
@@ -25359,6 +26270,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1932892536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932892531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!114 &1934364884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25385,6 +26308,7 @@ GameObject:
   - component: {fileID: 1935630189}
   - component: {fileID: 1935630188}
   - component: {fileID: 1935630190}
+  - component: {fileID: 1935630191}
   m_Layer: 0
   m_Name: LargeTextBtn
   m_TagString: Untagged
@@ -25495,6 +26419,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1935630191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1935630186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &1936149245
 GameObject:
   m_ObjectHideFlags: 0
@@ -26540,7 +27476,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2012603788}
   m_SourcePrefab: {fileID: 100100000, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
 --- !u!224 &2012603785 stripped
 RectTransform:
@@ -26552,12 +27491,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5396629260132155640, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
   m_PrefabInstance: {fileID: 2012603784}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2012603787}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3fb37429c90e304aaa31560400bcbf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Cooking.IngredientController
+--- !u!1 &2012603787 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6336448367731632885, guid: 1923347c13f5f91498f8ab63ef90257b, type: 3}
+  m_PrefabInstance: {fileID: 2012603784}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2012603788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2012603787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18024ed745011c0498589e551e70348f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.UI.ButtonPopSFX
 --- !u!1 &2021619071
 GameObject:
   m_ObjectHideFlags: 0

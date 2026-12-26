@@ -55,7 +55,10 @@ namespace LittleChefRestaurant.UI
 
             if (continueButton != null)
             {
-                continueButton.gameObject.SetActive(hasSave);
+                GameObject target = continueButton.transform.parent != null && continueButton.transform.parent.name.EndsWith("_Wrap")
+                    ? continueButton.transform.parent.gameObject
+                    : continueButton.gameObject;
+                target.SetActive(hasSave);
             }
 
             if (hasSave && continueButtonText != null)
@@ -67,8 +70,8 @@ namespace LittleChefRestaurant.UI
             if (savedCoinsText != null)
             {
                 int coins = sm != null && sm.Data != null ? sm.Data.coins : 0;
-                savedCoinsText.gameObject.SetActive(coins > 0);
-                savedCoinsText.text = $"Saved Gold Coins: {coins}";
+                savedCoinsText.text = $"{coins} Coins";
+                savedCoinsText.gameObject.SetActive(true);
             }
         }
 

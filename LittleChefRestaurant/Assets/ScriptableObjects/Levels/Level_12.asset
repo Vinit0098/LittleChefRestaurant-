@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 308c076941fc0ad48b7b7e42c506ee81, type: 3}
+  m_Name: Level_12
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Progression.LevelData
+  levelNumber: 12
+  worldId: world_1_starter
+  levelTitle: Lunch Line
+  targetCustomersToServe: 8
+  completionCoinReward: 78
+  maxSimultaneousCustomers: 3
+  hasVisualTutorial: 0
+  allowedRecipes:
+  - {fileID: 11400000, guid: c3cb91b716a29794db943f8e02d51fc8, type: 2}
+  - {fileID: 11400000, guid: a38985570d28e8c46aa9028c8cf86ea5, type: 2}
+  - {fileID: 11400000, guid: 38973416e0e6c2247a03e8e00d9214fc, type: 2}
+  - {fileID: 11400000, guid: a2cf614649541c749896aee9d0812570, type: 2}
+  allowedCustomers:
+  - {fileID: 11400000, guid: 5f35108dbfbae374c9a5f01684a9eaf3, type: 2}
+  - {fileID: 11400000, guid: 9fd181d8f32362245a83bb2f320c7a9b, type: 2}
+  - {fileID: 11400000, guid: 85c8a6508eea3b44caa102d98d781be0, type: 2}
+  - {fileID: 11400000, guid: fb3291df6f2ac2246b64032df03e1a96, type: 2}
+  - {fileID: 11400000, guid: 7663f2fb9f7fbff499b2f1e707e5c14f, type: 2}
+  - {fileID: 11400000, guid: dd6b59aee12fada4c8ae6c482c02ae78, type: 2}
+  unlocksRecipeOnComplete: {fileID: 0}
+  twoStarHappyRatio: 0.7
+  threeStarHappyRatio: 0.9

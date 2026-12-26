@@ -38,13 +38,14 @@ namespace LittleChefRestaurant.UI
 
         private void Awake()
         {
-#if !(UNITY_EDITOR || DEVELOPMENT_BUILD)
-            gameObject.SetActive(false);
-            return;
-#else
+            if (!Application.isEditor && !Debug.isDebugBuild)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+
             BindOnce();
             if (!isOpen) Hide();
-#endif
         }
 
         private void BindOnce()
@@ -64,13 +65,12 @@ namespace LittleChefRestaurant.UI
 
         public void Open()
         {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (!Application.isEditor && !Debug.isDebugBuild) return;
             isOpen = true;
             BindOnce();
             gameObject.SetActive(true);
             if (panelRoot != null) panelRoot.SetActive(true);
             SetStatus($"QA Active  •  Gold Coins: {(economyManager != null ? economyManager.Coins : 0)}");
-#endif
         }
 
         public void Hide()

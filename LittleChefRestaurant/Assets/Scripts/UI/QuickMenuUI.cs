@@ -12,9 +12,11 @@ namespace LittleChefRestaurant.UI
         [SerializeField] private GameObject panelRoot;
         [SerializeField] private Button shopButton;
         [SerializeField] private Button decorButton;
+        [SerializeField] private Button settingsButton;
         [SerializeField] private Button closeButton;
         [SerializeField] private UpgradeShopUI upgradeShopUI;
         [SerializeField] private DecorationModeUI decorationModeUI;
+        [SerializeField] private SettingsUI settingsUI;
 
         private bool listenersBound;
         private bool isOpen;
@@ -32,6 +34,7 @@ namespace LittleChefRestaurant.UI
 
             if (shopButton != null) shopButton.onClick.AddListener(HandleShopClicked);
             if (decorButton != null) decorButton.onClick.AddListener(HandleDecorClicked);
+            if (settingsButton != null) settingsButton.onClick.AddListener(HandleSettingsClicked);
             if (closeButton != null) closeButton.onClick.AddListener(Hide);
         }
 
@@ -65,6 +68,12 @@ namespace LittleChefRestaurant.UI
         {
             Hide();
             if (decorationModeUI != null) decorationModeUI.Open();
+        }
+
+        private void HandleSettingsClicked()
+        {
+            Hide();
+            if (settingsUI != null) settingsUI.Open();
         }
     }
 }

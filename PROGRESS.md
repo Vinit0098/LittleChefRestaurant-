@@ -1,6 +1,6 @@
 # Little Chef Restaurant — Progress Tracker (`PROGRESS.md`)
 
-**Current Phase:** Phase 5 — Upgrade Shop & Decoration Mode Ready (Awaiting User Build & Test in Unity)  
+**Current Phase:** Phase 6 — Audio, Settings, Parent Info, Manifest & Credits Ready (Awaiting User Build & Test in Unity)  
 **Unity Version:** `6000.7.1f1` (Universal 2D, `URP 17.7.0`, New Input System `6.7.0`)  
 **Unity Project Path:** `LittleChefRestaurant/LittleChefRestaurant/`
 
@@ -26,16 +26,17 @@
   - Fixed Frame 1 ingredient-tray event-order bug, upgraded tapered Lemonade glass + live pouring stream + green fill line, fixed Unity 6.7 `NewScene` asset loading, and added `[AutoStaticsCleanup]`. Committed to Git.
 - [x] **Phase 4: Levels 1–5, Tutorial, Results, Achievements & Offline Save (Verified & Committed)**
   - Fixed `LevelResultUI` coroutine activation & `Awake` guard, cleared Unity 6.7 `FindFirstObjectByType` deprecation warnings. Committed to Git (`96c1e6f`).
-- [x] **Phase 5: Upgrade Shop & Decoration Mode (Pending User Verification)**
-  - Added `UpgradeData` + `UpgradeManager` + `UpgradeShopUI` for **ONLY** `Better Stove`, `More Tables`, and `Better Counter` (**Override 3**: NO oven, NO fridge!).
-  - Added `DecorationData` + `DecorationManager` + `DecorationModeUI` with live restaurant preview, safe **Confirm** (deducts coins & saves + triggers `Restaurant Decorator` achievement), and **Cancel** (reverts completely, 0 coins spent!).
-  - Extended `SaveData` with upgrades, owned decorations, and equipped selections.
-  - Built one-click Editor generator (`LittleChefPhase5Builder.cs` → `Little Chef/Phase 5: Setup Upgrades & Decoration Mode`).
+- [x] **Phase 5: Upgrade Shop & Decoration Mode (Verified & Committed)**
+  - Added `UpgradeShopUI` (`Better Stove`, `More Tables`, `Better Counter` ONLY — **Override 3**), `DecorationModeUI` (live preview + Confirm / Cancel), 3-line `QuickMenuUI` with custom Storefront & Palette icons, and temporary removable `DEV` QA Test Mod Menu. Committed to Git.
+- [x] **Phase 6: Audio, Settings, Parent Info, Asset Manifest & Credits (Pending User Verification)**
+  - Added `LittleChefAudioGenerator.cs` synthesizing 9 original WAV files (cozy looping BGM + 8 gentle kid-friendly SFX).
+  - Added persistent `AudioManager.cs` reacting automatically to `GameEvents` and synced with `SaveData`.
+  - Added `SettingsUI.cs` (Music, SFX, Large Text, Reduced Motion, safe double-tap Reset Progress) and `ParentInfoUI.cs` (transparent 100% offline / zero ads / zero IAP / zero analytics panel) accessible from both Main Menu and Restaurant's 3-line Quick Menu.
+  - Added `CREDITS.md` and automatic `ASSET_MANIFEST.md` generator inside `LittleChefPhase6Builder.cs`.
 
 ## Pending Phases
 
-- [ ] **Phase 6:** Full art/audio asset manifest, animations, SFX/music, Settings toggles, Parent Info/Privacy polish, `CREDITS.md`.
-- [ ] **Phase 7:** Levels 6–30, low-end Android optimization, full pass of all 11 acceptance tests.
+- [ ] **Phase 7:** Levels 6–30, low-end Android optimization, remove temporary QA Dev Menu, and pass all 11 acceptance tests.
 
 ---
 
@@ -118,8 +119,19 @@
   - `Editor/LittleChefPhase5Builder.cs`
 - **Updated:** `PROGRESS.md`.
 
+### Phase 6
+- **Created Scripts:**
+  - `Core/AudioManager.cs`, `UI/SettingsUI.cs`, `UI/ParentInfoUI.cs`
+- **Updated Scripts:**
+  - `SaveSystem/SaveData.cs`, `UI/QuickMenuUI.cs`
+- **Created Editor Tools:**
+  - `Editor/LittleChefAudioGenerator.cs`, `Editor/LittleChefPhase6Builder.cs`
+- **Created Documentation:**
+  - `CREDITS.md` (`ASSET_MANIFEST.md` auto-generated when running Phase 6 menu item)
+- **Updated:** `PROGRESS.md`.
+
 ---
 
 ## Exact Next Step
 
-User runs **`Little Chef → Phase 5: Setup Upgrades & Decoration Mode`** (with Play Mode **OFF**!), verifies insufficient-coin block, real upgrade effects, Decoration live preview & Cancel (0 coins), Confirm save persistence, and `Restaurant Decorator` achievement. Once verified, commit Phase 5 and begin **Phase 6** (art/audio manifest, SFX/music, Settings toggles, Parent Info/Privacy, `CREDITS.md`).
+User runs **`Little Chef → Phase 6: Setup Audio, Settings, Parent Info & Manifest`** (with Play Mode **OFF**!), verifies cheerful Music & SFX, toggles, Parent Info panel, and generated `ASSET_MANIFEST.md`. Once verified, commit Phase 6 and start **Phase 7** (Levels 6–30, low-end Android optimization, remove temporary QA Dev Menu, and run all 11 acceptance tests)!

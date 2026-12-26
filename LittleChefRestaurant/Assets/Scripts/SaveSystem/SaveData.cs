@@ -49,6 +49,12 @@ namespace LittleChefRestaurant.SaveSystem
         public int totalBurgersServed;
         public int totalDecorationsApplied;
 
+        // Phase 6 Audio & Accessibility Settings
+        public bool musicEnabled = true;
+        public bool sfxEnabled = true;
+        public bool largeTextEnabled;
+        public bool reducedMotion;
+
         public static SaveData CreateDefault()
         {
             return new SaveData
@@ -69,7 +75,11 @@ namespace LittleChefRestaurant.SaveSystem
                 totalMealsServed = 0,
                 totalHappyCustomers = 0,
                 totalBurgersServed = 0,
-                totalDecorationsApplied = 0
+                totalDecorationsApplied = 0,
+                musicEnabled = true,
+                sfxEnabled = true,
+                largeTextEnabled = false,
+                reducedMotion = false
             };
         }
 

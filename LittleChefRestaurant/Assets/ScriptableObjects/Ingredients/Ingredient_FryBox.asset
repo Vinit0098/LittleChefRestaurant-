@@ -18,9 +18,9 @@ MonoBehaviour:
   requiredPrepStation: 0
   requiresCooking: 0
   trayIconSprite: {fileID: 21300000, guid: 4612ecfd33b06e54dab9be89a2182b69, type: 3}
-  assemblySprite: {fileID: 21300000, guid: 4612ecfd33b06e54dab9be89a2182b69, type: 3}
+  assemblySprite: {fileID: 21300000, guid: e887cd80149a9594ab96c65394a03f85, type: 3}
   stackHeightOffset: 16
   fallbackTint: {r: 1, g: 1, b: 1, a: 1}
-  replacesPreviousLayers: 0
-  customLayerSize: {x: 0, y: 0}
-  customYOffset: 0
+  replacesPreviousLayers: 1
+  customLayerSize: {x: 215, y: 205}
+  customYOffset: 62

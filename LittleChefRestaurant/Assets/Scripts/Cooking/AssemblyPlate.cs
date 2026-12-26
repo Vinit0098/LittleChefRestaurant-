@@ -155,32 +155,47 @@ namespace LittleChefRestaurant.Cooking
                 yield break;
             }
 
-            Vector2 startPos = targetPos + new Vector2(0f, 110f);
+            Vector2 startPos = targetPos + new Vector2(0f, 130f);
+            float startTilt = Random.Range(-10f, 10f);
             float elapsed = 0f;
-            const float dropDuration = 0.18f;
+            const float dropDuration = 0.17f;
 
             while (elapsed < dropDuration)
             {
                 if (target == null) yield break;
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / dropDuration);
-                float eased = 1f - (1f - t) * (1f - t);
+                float eased = t * t; // Snappy gravity fall!
                 target.anchoredPosition = Vector2.Lerp(startPos, targetPos, eased);
-                float scale = Mathf.Lerp(0.85f, 1.08f, t);
-                target.localScale = new Vector3(scale, scale, 1f);
+                target.localScale = new Vector3(Mathf.Lerp(0.82f, 0.96f, t), Mathf.Lerp(1.12f, 1.04f, t), 1f);
+                target.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(startTilt, 0f, eased));
                 yield return null;
             }
 
+            // Juicy squash on landing -> elastic spring settle!
             elapsed = 0f;
-            const float settleDuration = 0.12f;
+            const float settleDuration = 0.20f;
             while (elapsed < settleDuration)
             {
                 if (target == null) yield break;
                 elapsed += Time.unscaledDeltaTime;
                 float t = Mathf.Clamp01(elapsed / settleDuration);
-                float scale = Mathf.Lerp(1.08f, 1f, t);
+                float sx, sy;
+                if (t < 0.35f)
+                {
+                    float k = t / 0.35f;
+                    sx = Mathf.Lerp(1.16f, 0.95f, k);
+                    sy = Mathf.Lerp(0.82f, 1.07f, k);
+                }
+                else
+                {
+                    float k = (t - 0.35f) / 0.65f;
+                    sx = Mathf.Lerp(0.95f, 1f, k);
+                    sy = Mathf.Lerp(1.07f, 1f, k);
+                }
                 target.anchoredPosition = targetPos;
-                target.localScale = new Vector3(scale, scale, 1f);
+                target.localScale = new Vector3(sx, sy, 1f);
+                target.localRotation = Quaternion.identity;
                 yield return null;
             }
 
@@ -188,6 +203,7 @@ namespace LittleChefRestaurant.Cooking
             {
                 target.anchoredPosition = targetPos;
                 target.localScale = Vector3.one;
+                target.localRotation = Quaternion.identity;
             }
         }
     }

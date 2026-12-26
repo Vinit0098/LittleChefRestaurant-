@@ -61,6 +61,8 @@ namespace LittleChefRestaurant.Cooking
         private bool flippedOnce;
         private float pulseTime;
         private Coroutine bounceRoutine;
+        private Vector2 baseIconPos;
+        private bool hasBaseIconPos;
 
         private static readonly Color IdleColor = new Color(0.95f, 0.56f, 0.16f, 1f);
         private static readonly Color CueColor = new Color(0.98f, 0.78f, 0.16f, 1f);
@@ -71,6 +73,7 @@ namespace LittleChefRestaurant.Cooking
 
         public string ReadyIngredientId => readyIngredientId;
         public bool IsReady => state == WorkState.Ready;
+        public bool IsCooking => state == WorkState.Cooking;
         public StationType StationType => stationType;
 
         public void SetCookSpeedMultiplier(float multiplier)
@@ -80,6 +83,11 @@ namespace LittleChefRestaurant.Cooking
 
         private void Awake()
         {
+            if (itemIconImage != null && !hasBaseIconPos)
+            {
+                baseIconPos = itemIconImage.rectTransform.anchoredPosition;
+                hasBaseIconPos = true;
+            }
             if (actionButton != null)
             {
                 actionButton.onClick.AddListener(HandleActionClicked);
@@ -208,7 +216,7 @@ namespace LittleChefRestaurant.Cooking
                         flippedOnce = true;
                         state = WorkState.Cooking;
                         if (cueBadge != null) cueBadge.transform.localScale = Vector3.one;
-                        TriggerItemBounce();
+                        TriggerFlipSpin();
                         UpdateVisuals();
                         GameEvents.RaiseHintRequested($"Nice flip! Finishing your {itemDisplayName}!");
                     }
@@ -237,6 +245,52 @@ namespace LittleChefRestaurant.Cooking
             GameEvents.RaiseStationItemReady(readyIngredientId);
             GameEvents.RaiseHintRequested($"{itemDisplayName} is ready! Head back to the Counter!");
             GameEvents.RaiseSuggestedStationChanged(StationType.Counter);
+        }
+
+        private void TriggerFlipSpin()
+        {
+            if (itemIconImage == null) return;
+            if (bounceRoutine != null) StopCoroutine(bounceRoutine);
+            bounceRoutine = StartCoroutine(FlipSpinRoutine(itemIconImage.rectTransform));
+        }
+
+        private IEnumerator FlipSpinRoutine(RectTransform rt)
+        {
+            if (!hasBaseIconPos && rt != null) { baseIconPos = rt.anchoredPosition; hasBaseIconPos = true; }
+            Vector2 basePos = baseIconPos;
+            float elapsed = 0f;
+            const float dur = 0.36f;
+            bool swapped = false;
+            while (elapsed < dur)
+            {
+                if (rt == null) yield break;
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / dur);
+                float arcY = Mathf.Sin(t * Mathf.PI) * 54f;
+                float scaleX = Mathf.Abs(Mathf.Cos(t * Mathf.PI));
+                scaleX = Mathf.Max(0.12f, scaleX);
+
+                if (!swapped && t >= 0.5f)
+                {
+                    swapped = true;
+                    if (itemIconImage != null && readySprite != null)
+                    {
+                        itemIconImage.sprite = readySprite;
+                    }
+                }
+
+                rt.anchoredPosition = basePos + new Vector2(0f, arcY);
+                rt.localScale = new Vector3(scaleX * 1.12f, 1.12f, 1f);
+                rt.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(t * Mathf.PI * 2f) * 14f);
+                yield return null;
+            }
+            if (rt != null)
+            {
+                rt.anchoredPosition = basePos;
+                rt.localScale = Vector3.one;
+                rt.localRotation = Quaternion.identity;
+            }
+            bounceRoutine = null;
         }
 
         private void TriggerItemBounce()

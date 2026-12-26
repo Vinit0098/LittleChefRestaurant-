@@ -82,6 +82,7 @@ namespace LittleChefRestaurant.Economy
             {
                 int needed = Mathf.Max(0, price - (economyManager != null ? economyManager.Coins : 0));
                 feedbackMessage = $"Need {needed} more Gold Coins for {data.displayName}!";
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayHintSoft();
                 return false;
             }
 
@@ -101,6 +102,7 @@ namespace LittleChefRestaurant.Economy
 
             sm.Save();
             ApplyAllSavedUpgrades();
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayUnlock();
             feedbackMessage = $"Upgraded {data.displayName} to Level {current + 1}!";
             GameEvents.RaiseHintRequested(feedbackMessage);
             return true;

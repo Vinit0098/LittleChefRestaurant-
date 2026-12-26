@@ -60,6 +60,12 @@ namespace LittleChefRestaurant.SaveSystem
         public int dailyChallengeProgress;
         public bool dailyChallengeClaimed;
 
+        // Option D: Chef Wardrobe — Hats & Outfits (Gold Coins ONLY, zero gems!)
+        public List<string> ownedChefHatIds = new List<string>();
+        public string equippedChefHatId = "hat_classic";
+        public List<string> ownedChefOutfitIds = new List<string>();
+        public string equippedChefOutfitId = "outfit_classic";
+
         public static SaveData CreateDefault()
         {
             return new SaveData
@@ -87,7 +93,11 @@ namespace LittleChefRestaurant.SaveSystem
                 reducedMotion = false,
                 lastDailyChallengeDate = "",
                 dailyChallengeProgress = 0,
-                dailyChallengeClaimed = false
+                dailyChallengeClaimed = false,
+                ownedChefHatIds = new List<string> { "hat_classic" },
+                equippedChefHatId = "hat_classic",
+                ownedChefOutfitIds = new List<string> { "outfit_classic" },
+                equippedChefOutfitId = "outfit_classic"
             };
         }
 
@@ -99,6 +109,12 @@ namespace LittleChefRestaurant.SaveSystem
             if (claimedAchievementIds == null) claimedAchievementIds = new List<string>();
             if (ownedDecorationIds == null) ownedDecorationIds = new List<string>();
             if (equippedDecorations == null) equippedDecorations = new List<DecorationSelection>();
+            if (ownedChefHatIds == null) ownedChefHatIds = new List<string>();
+            if (!ownedChefHatIds.Contains("hat_classic")) ownedChefHatIds.Add("hat_classic");
+            if (string.IsNullOrEmpty(equippedChefHatId)) equippedChefHatId = "hat_classic";
+            if (ownedChefOutfitIds == null) ownedChefOutfitIds = new List<string>();
+            if (!ownedChefOutfitIds.Contains("outfit_classic")) ownedChefOutfitIds.Add("outfit_classic");
+            if (string.IsNullOrEmpty(equippedChefOutfitId)) equippedChefOutfitId = "outfit_classic";
 
             while (levelStars.Count < levelCount) levelStars.Add(0);
             while (levelCompleted.Count < levelCount) levelCompleted.Add(false);

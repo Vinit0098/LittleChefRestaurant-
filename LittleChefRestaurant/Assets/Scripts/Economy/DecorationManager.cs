@@ -95,6 +95,7 @@ namespace LittleChefRestaurant.Economy
             {
                 int need = Mathf.Max(0, cost - (economyManager != null ? economyManager.Coins : 0));
                 feedbackMessage = $"Need {need} more Gold Coins! Nothing was spent.";
+                if (AudioManager.Instance != null) AudioManager.Instance.PlayHintSoft();
                 return false;
             }
 
@@ -119,9 +120,9 @@ namespace LittleChefRestaurant.Economy
                 sm.Data.equippedDecorations.Add(new DecorationSelection(kvp.Key.ToString(), item.decorationId));
             }
 
-            if (appliedAnyNew || cost == 0)
+            if (appliedAnyNew)
             {
-                if (appliedAnyNew) sm.Data.totalDecorationsApplied++;
+                sm.Data.totalDecorationsApplied++;
             }
 
             sm.Save();
@@ -131,6 +132,12 @@ namespace LittleChefRestaurant.Economy
             if (achievementManager != null && appliedAnyNew)
             {
                 achievementManager.EvaluateAll();
+            }
+
+            if (AudioManager.Instance != null)
+            {
+                if (appliedAnyNew) AudioManager.Instance.PlayUnlock();
+                else AudioManager.Instance.PlayPop();
             }
 
             feedbackMessage = cost > 0
@@ -173,9 +180,9 @@ namespace LittleChefRestaurant.Economy
                 wallBackgroundImage.color = active.TryGetValue(DecorationSlot.Wall, out var w) ? w.tintColor : Color.white;
             }
 
-            if (kitchenCounterImage != null && active.TryGetValue(DecorationSlot.KitchenLook, out var k))
+            if (kitchenCounterImage != null)
             {
-                kitchenCounterImage.color = k.tintColor;
+                kitchenCounterImage.color = active.TryGetValue(DecorationSlot.KitchenLook, out var k) ? k.tintColor : Color.white;
             }
 
             if (active.TryGetValue(DecorationSlot.Plant, out var p))

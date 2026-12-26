@@ -5,6 +5,7 @@
 /[Ll]ittle[Cc]hef[Rr]estaurant/[Bb]uild/
 /[Ll]ittle[Cc]hef[Rr]estaurant/[Bb]uilds/
 /[Ll]ittle[Cc]hef[Rr]estaurant/[Ll]ogs/
+/[Ll]ittle[Cc]hef[Rr]estaurant/.utmp/
 /[Ll]ittle[Cc]hef[Rr]estaurant/[Uu]ser[Ss]ettings/
 /[Ll]ittle[Cc]hef[Rr]estaurant/[Mm]emory[Cc]aptures/
 /[Ll]ittle[Cc]hef[Rr]estaurant/[Rr]ecordings/
@@ -18,6 +19,7 @@
 /[Bb]uild/
 /[Bb]uilds/
 /[Ll]ogs/
+/.utmp/
 /[Uu]ser[Ss]ettings/
 /[Mm]emory[Cc]aptures/
 /[Rr]ecordings/

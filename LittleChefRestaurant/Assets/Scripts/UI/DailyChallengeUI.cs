@@ -45,6 +45,8 @@ namespace LittleChefRestaurant.UI
             BindOnce();
             gameObject.SetActive(true);
             if (panelRoot != null) panelRoot.SetActive(true);
+            DailyGoalNotificationUI notif = FindAnyObjectByType<DailyGoalNotificationUI>(FindObjectsInactive.Include);
+            if (notif != null) notif.HideToast();
             if (feedbackText != null) feedbackText.text = "100% Offline • Bonus coins every day!";
             RefreshUI();
         }

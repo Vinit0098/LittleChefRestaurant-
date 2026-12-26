@@ -15,6 +15,7 @@ namespace LittleChefRestaurant.UI
         [SerializeField] private Button levelMapButton;
         [SerializeField] private Button stickerBookButton;
         [SerializeField] private Button dailyChallengeButton;
+        [SerializeField] private Button chefHatsButton;
         [SerializeField] private Button settingsButton;
         [SerializeField] private Button closeButton;
         [SerializeField] private UpgradeShopUI upgradeShopUI;
@@ -22,6 +23,7 @@ namespace LittleChefRestaurant.UI
         [SerializeField] private LevelMapUI levelMapUI;
         [SerializeField] private StickerBookUI stickerBookUI;
         [SerializeField] private DailyChallengeUI dailyChallengeUI;
+        [SerializeField] private ChefHatShopUI chefHatShopUI;
         [SerializeField] private SettingsUI settingsUI;
 
         private bool listenersBound;
@@ -43,6 +45,7 @@ namespace LittleChefRestaurant.UI
             if (levelMapButton != null) levelMapButton.onClick.AddListener(HandleLevelMapClicked);
             if (stickerBookButton != null) stickerBookButton.onClick.AddListener(HandleStickerBookClicked);
             if (dailyChallengeButton != null) dailyChallengeButton.onClick.AddListener(HandleDailyClicked);
+            if (chefHatsButton != null) chefHatsButton.onClick.AddListener(HandleChefHatsClicked);
             if (settingsButton != null) settingsButton.onClick.AddListener(HandleSettingsClicked);
             if (closeButton != null) closeButton.onClick.AddListener(Hide);
         }
@@ -95,6 +98,12 @@ namespace LittleChefRestaurant.UI
         {
             Hide();
             if (dailyChallengeUI != null) dailyChallengeUI.Open();
+        }
+
+        private void HandleChefHatsClicked()
+        {
+            Hide();
+            if (chefHatShopUI != null) chefHatShopUI.Open();
         }
 
         private void HandleSettingsClicked()

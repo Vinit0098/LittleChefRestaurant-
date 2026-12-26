@@ -101,6 +101,7 @@ namespace LittleChefRestaurant.UI
             var sm = SaveManager.EnsureInstance();
             sm.Data.largeTextEnabled = !sm.Data.largeTextEnabled;
             sm.Save();
+            GameEvents.RaiseLargeTextChanged(sm.Data.largeTextEnabled);
             RefreshUI();
         }
 
@@ -123,6 +124,8 @@ namespace LittleChefRestaurant.UI
             {
                 resetArmed = true;
                 if (resetProgressText != null) resetProgressText.text = "Tap Again to Confirm Reset";
+                if (resetProgressBtn != null && resetProgressBtn.image != null)
+                    resetProgressBtn.image.color = new Color(0.88f, 0.22f, 0.22f, 1f);
                 return;
             }
 
@@ -146,6 +149,8 @@ namespace LittleChefRestaurant.UI
             if (largeTextToggleLabel != null) largeTextToggleLabel.text = d.largeTextEnabled ? "Large Text: ON" : "Large Text: OFF";
             if (reducedMotionToggleLabel != null) reducedMotionToggleLabel.text = d.reducedMotion ? "Reduced Motion: ON" : "Reduced Motion: OFF";
             if (resetProgressText != null) resetProgressText.text = "Reset All Progress";
+            if (resetProgressBtn != null && resetProgressBtn.image != null)
+                resetProgressBtn.image.color = new Color(0.85f, 0.42f, 0.36f, 1f);
         }
     }
 }

@@ -58,7 +58,8 @@ namespace LittleChefRestaurant.EditorTools
                 return;
             }
 
-            ApplyAndroidAndSafeAreaSetup();
+            // Only update PlayerSettings (NEVER re-run Phase 2 scene reparenting over Phases 3-7 / Options A-D!)
+            ConfigureAndroidPlayerSettings();
 
             string dir = Path.GetDirectoryName(AndroidApkPath);
             if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))

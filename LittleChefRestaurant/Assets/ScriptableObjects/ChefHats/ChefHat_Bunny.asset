@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574ca2c5d222a7340b526a5f37345248, type: 3}
+  m_Name: ChefHat_Bunny
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Progression.ChefHatData
+  worldId: world1
+  hatId: hat_bunny
+  displayName: Bunny Ears Hat
+  description: Floppy happy chef ears!
+  coinCost: 120
+  isDefaultFree: 0
+  chefSprite: {fileID: 21300000, guid: ccd19d5f85e3888479e739715f381326, type: 3}
+  hatOverlaySprite: {fileID: 21300000, guid: 120b7c487c6e2ca4faaa2702286cde17, type: 3}

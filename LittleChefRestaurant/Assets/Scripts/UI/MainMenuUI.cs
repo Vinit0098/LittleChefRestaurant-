@@ -44,6 +44,12 @@ namespace LittleChefRestaurant.UI
         private void Update()
         {
             if (logoRect == null) return;
+            bool reduce = SaveManager.Instance != null && SaveManager.Instance.Data != null && SaveManager.Instance.Data.reducedMotion;
+            if (reduce)
+            {
+                logoRect.anchoredPosition = logoBasePos;
+                return;
+            }
             float floatY = Mathf.Sin(Time.unscaledTime * 1.8f) * 10f;
             logoRect.anchoredPosition = logoBasePos + new Vector2(0f, floatY);
         }

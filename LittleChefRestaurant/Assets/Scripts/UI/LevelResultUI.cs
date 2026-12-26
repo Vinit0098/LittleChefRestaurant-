@@ -140,6 +140,10 @@ namespace LittleChefRestaurant.UI
 
         private IEnumerator AnimateStarsRoutine(int earnedStars)
         {
+            bool reduce = SaveSystem.SaveManager.Instance != null &&
+                          SaveSystem.SaveManager.Instance.Data != null &&
+                          SaveSystem.SaveManager.Instance.Data.reducedMotion;
+
             for (int i = 0; i < starImages.Count; i++)
             {
                 if (starImages[i] == null) continue;
@@ -149,20 +153,23 @@ namespace LittleChefRestaurant.UI
 
             for (int i = 0; i < earnedStars && i < starImages.Count; i++)
             {
-                yield return new WaitForSecondsRealtime(0.22f);
+                if (!reduce) yield return new WaitForSecondsRealtime(0.22f);
                 Image star = starImages[i];
                 if (star == null) continue;
                 star.sprite = filledStarSprite;
 
-                float elapsed = 0f;
-                const float dur = 0.28f;
-                while (elapsed < dur)
+                if (!reduce)
                 {
-                    elapsed += Time.unscaledDeltaTime;
-                    float t = Mathf.Clamp01(elapsed / dur);
-                    float s = t < 0.5f ? Mathf.Lerp(0.6f, 1.28f, t / 0.5f) : Mathf.Lerp(1.28f, 1f, (t - 0.5f) / 0.5f);
-                    star.transform.localScale = new Vector3(s, s, 1f);
-                    yield return null;
+                    float elapsed = 0f;
+                    const float dur = 0.28f;
+                    while (elapsed < dur)
+                    {
+                        elapsed += Time.unscaledDeltaTime;
+                        float t = Mathf.Clamp01(elapsed / dur);
+                        float s = t < 0.5f ? Mathf.Lerp(0.6f, 1.28f, t / 0.5f) : Mathf.Lerp(1.28f, 1f, (t - 0.5f) / 0.5f);
+                        star.transform.localScale = new Vector3(s, s, 1f);
+                        yield return null;
+                    }
                 }
 
                 star.transform.localScale = Vector3.one;

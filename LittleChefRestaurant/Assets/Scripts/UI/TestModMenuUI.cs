@@ -11,7 +11,7 @@ namespace LittleChefRestaurant.UI
 {
     /// <summary>
     /// TEMPORARY QA / TESTING MOD MENU.
-    /// Wrapped in UNITY_EDITOR || DEVELOPMENT_BUILD so it never ships in final release builds.
+    /// Runtime-guarded with Application.isEditor || Debug.isDebugBuild so it stays hidden in release builds.
     /// Remove cleanly anytime via: Little Chef/Tools: Remove Test Mod Menu (Before Release).
     /// </summary>
     public class TestModMenuUI : MonoBehaviour

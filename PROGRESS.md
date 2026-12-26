@@ -1,6 +1,6 @@
 # Little Chef Restaurant — Progress Tracker (`PROGRESS.md`)
 
-**Current Phase:** Phase 7 — ALL 30 Levels, Android Optimizations & Release Audit Ready!  
+**Current Phase:** Version 1.0 Complete + Enhancements A–D + Polish & Bug-Hunt Pass!  
 **Unity Version:** `6000.7.1f1` (Universal 2D, `URP 17.7.0`, New Input System `6.7.0`)  
 **Unity Project Path:** `LittleChefRestaurant/LittleChefRestaurant/`
 
@@ -30,9 +30,20 @@
   - Added `UpgradeShopUI` (`Better Stove`, `More Tables`, `Better Counter` ONLY — **Override 3**), `DecorationModeUI` (live preview + Confirm / Cancel), 3-line `QuickMenuUI` with custom Storefront & Palette icons, and temporary removable `DEV` QA Test Mod Menu. Committed to Git.
 - [x] **Phase 6: Audio, Settings, Parent Info, Asset Manifest & Credits (Verified & Committed)**
   - Generated 9 original WAV audio files, wired persistent `AudioManager`, `SettingsUI`, `ParentInfoUI`, `ASSET_MANIFEST.md`, and `CREDITS.md`. Cleared `UAC0009` deprecation warnings. Committed to Git (`eeb5e7e`).
-- [x] **Phase 7: Levels 6–30, Low-End Android Optimization & 11 Acceptance Tests (Pending Final Verification)**
+- [x] **Phase 7: Levels 6–30, Low-End Android Optimization & 11 Acceptance Tests (Committed)**
   - Added `LittleChefPhase7Builder.cs` generating Levels 6–30 (complete 30-level World 1 campaign ending at Level 30 "Grand Master Feast"), wiring all 30 into `LevelManager`, applying Android ASTC 6×6 texture compression, audio streaming/ADPCM compression, quality settings, and automated Override compliance audit.
   - Added `RELEASE_CHECKLIST.md` with all 11 acceptance tests and final release build steps (including removing temporary QA `DEV` mod menu).
+- [x] **Main Menu Redesign & Enhancement Options A–C (Verified & Committed)**
+  - **Main Menu Redesign:** Striped cafe awning, fairy lights, gold-bordered floating title crest, wooden showcase counter with Chef + Benny + Coco + Max + dishes, tactile buttons.
+  - **Option A — Juice Pack:** Flying Gold Coins, floating pink hearts & sparkles, rising steam puffs (`JuiceFXController`), `ButtonPopSFX`, Stove/Fryer sizzle SFX.
+  - **Option B — Interactive 30-Level Map & Sticker Book (`aeecf8d`):** 6×5 star grid with replay support + 6 World 1 food stickers & 5 achievement badges.
+  - **Option C — VIP Golden Guests & Offline Daily Goal (`807795e`):** Every 4th non-tutorial customer pays 2× Gold Coins with golden bubble & order card; offline daily rotating goal (+50 Gold Coins, zero streak penalty) with golden completion pop-up toast & pulsing `!` badges on the 3-line menu.
+- [x] **Option D — Chef Wardrobe: 5 Hats × 5 Bold Outfits & Full Polish Pass (Pending Final Verification)**
+  - Modular 3-layer mix-and-match Chef system (25 combos, Gold Coins ONLY, synced live in Kitchen, Wardrobe preview, and Main Menu).
+  - Fixed `chef_face_base.png` shoulder whisker seam so every custom outfit connects cleanly under the chin.
+  - Wired `LargeTextAccessibilityController.cs` so Settings **Large Text** toggle actually enlarges UI text cleanly across both scenes.
+  - Made `MainMenuUI` floating logo and `LevelResultUI` star pop respect `reducedMotion`.
+  - Added unlock/hint audio feedback to `UpgradeManager` and `DecorationManager`, counter tint reset on `DecorationManager`, red armed confirmation color on `SettingsUI` Reset button, and auto-dismiss toast in `DailyChallengeUI`.
 
 ## Pending Phases
 

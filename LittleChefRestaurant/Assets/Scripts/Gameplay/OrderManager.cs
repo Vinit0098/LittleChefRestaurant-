@@ -45,10 +45,15 @@ namespace LittleChefRestaurant.Gameplay
             }
         }
 
-        public ActiveOrder CreateOrder(CustomerData customer, RecipeData recipe, int seatIndex = 0)
+        public ActiveOrder CreateOrder(CustomerData customer, RecipeData recipe, int seatIndex = 0, bool isVip = false)
         {
             ActiveOrder order = new ActiveOrder(nextOrderId++, customer, recipe, seatIndex);
             order.rewardCoins += bonusCoinTipPerOrder;
+            if (isVip)
+            {
+                order.isVip = true;
+                order.rewardCoins *= 2;
+            }
             order.maxPatienceSeconds += bonusPatienceSeconds;
             order.patienceRemaining = order.maxPatienceSeconds;
             activeOrders.Add(order);

@@ -155,7 +155,14 @@ namespace LittleChefRestaurant.Customers
                 return false;
             }
 
-            ActiveOrder order = orderManager.CreateOrder(chosenCustomer, chosenRecipe, openSeat.SeatIndex);
+            // Every 4th customer arrives as a joyful VIP Guest paying 2x Gold Coins!
+            bool isVipGuest = !preferStarterOrder && (spawnCounter + 1) % 4 == 0;
+            ActiveOrder order = orderManager.CreateOrder(chosenCustomer, chosenRecipe, openSeat.SeatIndex, isVipGuest);
+            if (isVipGuest)
+            {
+                GameEvents.RaiseHintRequested($"VIP Guest! {chosenCustomer.displayName} pays DOUBLE Gold Coins!");
+            }
+
             openSeat.CustomerSlot.SetupAndShowOrder(chosenCustomer, order);
             orderToCustomer[order.orderId] = openSeat.CustomerSlot;
 

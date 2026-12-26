@@ -129,7 +129,19 @@ namespace LittleChefRestaurant.Customers
             if (orderLabelText != null && order != null && order.recipe != null)
             {
                 string shortName = order.recipe.isCombo ? "Combo!" : order.recipe.displayName;
-                orderLabelText.text = $"{shortName}\n+{order.rewardCoins}";
+                string vipTag = order.isVip ? "VIP 2x!\n" : "";
+                orderLabelText.text = $"{vipTag}{shortName}\n+{order.rewardCoins}";
+            }
+
+            if (orderBubbleRoot != null)
+            {
+                Image bubbleImg = orderBubbleRoot.GetComponent<Image>();
+                if (bubbleImg != null)
+                {
+                    bubbleImg.color = (order != null && order.isVip)
+                        ? new Color(1f, 0.92f, 0.56f, 1f)
+                        : new Color(1f, 0.98f, 0.93f, 1f);
+                }
             }
 
             if (patienceFillImage != null)

@@ -14,12 +14,14 @@ namespace LittleChefRestaurant.UI
         [SerializeField] private Button decorButton;
         [SerializeField] private Button levelMapButton;
         [SerializeField] private Button stickerBookButton;
+        [SerializeField] private Button dailyChallengeButton;
         [SerializeField] private Button settingsButton;
         [SerializeField] private Button closeButton;
         [SerializeField] private UpgradeShopUI upgradeShopUI;
         [SerializeField] private DecorationModeUI decorationModeUI;
         [SerializeField] private LevelMapUI levelMapUI;
         [SerializeField] private StickerBookUI stickerBookUI;
+        [SerializeField] private DailyChallengeUI dailyChallengeUI;
         [SerializeField] private SettingsUI settingsUI;
 
         private bool listenersBound;
@@ -40,6 +42,7 @@ namespace LittleChefRestaurant.UI
             if (decorButton != null) decorButton.onClick.AddListener(HandleDecorClicked);
             if (levelMapButton != null) levelMapButton.onClick.AddListener(HandleLevelMapClicked);
             if (stickerBookButton != null) stickerBookButton.onClick.AddListener(HandleStickerBookClicked);
+            if (dailyChallengeButton != null) dailyChallengeButton.onClick.AddListener(HandleDailyClicked);
             if (settingsButton != null) settingsButton.onClick.AddListener(HandleSettingsClicked);
             if (closeButton != null) closeButton.onClick.AddListener(Hide);
         }
@@ -86,6 +89,12 @@ namespace LittleChefRestaurant.UI
         {
             Hide();
             if (stickerBookUI != null) stickerBookUI.Open();
+        }
+
+        private void HandleDailyClicked()
+        {
+            Hide();
+            if (dailyChallengeUI != null) dailyChallengeUI.Open();
         }
 
         private void HandleSettingsClicked()

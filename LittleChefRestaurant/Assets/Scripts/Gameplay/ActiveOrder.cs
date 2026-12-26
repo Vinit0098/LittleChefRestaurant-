@@ -23,6 +23,7 @@ namespace LittleChefRestaurant.Gameplay
         public bool isServed;
         public bool isPaid;
         public bool leftHappy = true;
+        public bool isVip;
         public List<bool> comboItemsDone = new List<bool>();
 
         public ActiveOrder(int orderId, CustomerData customer, RecipeData recipe, int seatIndex = 0)

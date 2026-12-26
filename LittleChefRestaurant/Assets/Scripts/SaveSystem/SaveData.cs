@@ -55,6 +55,11 @@ namespace LittleChefRestaurant.SaveSystem
         public bool largeTextEnabled;
         public bool reducedMotion;
 
+        // Option C: Offline Daily Challenge (zero streak penalty, 100% offline!)
+        public string lastDailyChallengeDate = "";
+        public int dailyChallengeProgress;
+        public bool dailyChallengeClaimed;
+
         public static SaveData CreateDefault()
         {
             return new SaveData
@@ -79,7 +84,10 @@ namespace LittleChefRestaurant.SaveSystem
                 musicEnabled = true,
                 sfxEnabled = true,
                 largeTextEnabled = false,
-                reducedMotion = false
+                reducedMotion = false,
+                lastDailyChallengeDate = "",
+                dailyChallengeProgress = 0,
+                dailyChallengeClaimed = false
             };
         }
 

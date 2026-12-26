@@ -31,6 +31,8 @@ namespace LittleChefRestaurant.Core
         public static event Action<int, int> OnLevelProgressChanged;
         public static event Action<LevelData, int, int> OnLevelCompleted;
         public static event Action<AchievementData> OnAchievementUnlocked;
+        public static event Action OnDailyGoalReady;
+        public static event Action OnDailyGoalClaimed;
 
         public static void RaiseCoinsChanged(int newBalance) => OnCoinsChanged?.Invoke(newBalance);
         public static void RaiseOrderCreated(ActiveOrder order) => OnOrderCreated?.Invoke(order);
@@ -49,6 +51,8 @@ namespace LittleChefRestaurant.Core
         public static void RaiseLevelProgressChanged(int served, int target) => OnLevelProgressChanged?.Invoke(served, target);
         public static void RaiseLevelCompleted(LevelData level, int stars, int bonusCoins) => OnLevelCompleted?.Invoke(level, stars, bonusCoins);
         public static void RaiseAchievementUnlocked(AchievementData achievement) => OnAchievementUnlocked?.Invoke(achievement);
+        public static void RaiseDailyGoalReady() => OnDailyGoalReady?.Invoke();
+        public static void RaiseDailyGoalClaimed() => OnDailyGoalClaimed?.Invoke();
 
         public static void ClearAllListeners()
         {
@@ -69,6 +73,8 @@ namespace LittleChefRestaurant.Core
             OnLevelProgressChanged = null;
             OnLevelCompleted = null;
             OnAchievementUnlocked = null;
+            OnDailyGoalReady = null;
+            OnDailyGoalClaimed = null;
         }
     }
 }

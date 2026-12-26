@@ -22,6 +22,8 @@ namespace LittleChefRestaurant.UI
 
         private static readonly Color NormalBg = new Color(1f, 0.98f, 0.93f, 1f);
         private static readonly Color SelectedBg = new Color(1f, 0.91f, 0.62f, 1f);
+        private static readonly Color VipBg = new Color(1f, 0.90f, 0.48f, 1f);
+        private static readonly Color VipSelectedBg = new Color(1f, 0.80f, 0.24f, 1f);
         private static readonly Color PatienceGood = new Color(0.28f, 0.78f, 0.36f, 1f);
         private static readonly Color PatienceMid = new Color(0.97f, 0.72f, 0.20f, 1f);
         private static readonly Color PatienceGentle = new Color(0.95f, 0.56f, 0.36f, 1f);
@@ -64,7 +66,9 @@ namespace LittleChefRestaurant.UI
             gameObject.SetActive(true);
             if (backgroundImage != null)
             {
-                backgroundImage.color = isSelected ? SelectedBg : NormalBg;
+                backgroundImage.color = order.isVip
+                    ? (isSelected ? VipSelectedBg : VipBg)
+                    : (isSelected ? SelectedBg : NormalBg);
             }
 
             if (foodIconImage != null && order.recipe != null && order.recipe.finishedSprite != null)
@@ -75,7 +79,8 @@ namespace LittleChefRestaurant.UI
 
             if (rewardText != null)
             {
-                rewardText.text = order.recipe != null && order.recipe.isCombo ? $"Combo\n+{order.rewardCoins}" : $"+{order.rewardCoins}";
+                string prefix = order.isVip ? "VIP\n" : (order.recipe != null && order.recipe.isCombo ? "Combo\n" : "");
+                rewardText.text = $"{prefix}+{order.rewardCoins}";
             }
         }
 

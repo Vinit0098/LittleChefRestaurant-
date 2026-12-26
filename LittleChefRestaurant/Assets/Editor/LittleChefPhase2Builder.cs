@@ -248,7 +248,7 @@ namespace LittleChefRestaurant.EditorTools
             CustomerData benny = AssetDatabase.LoadAssetAtPath<CustomerData>("Assets/ScriptableObjects/Customers/Customer_BennyBear.asset");
             RecipeData burger = AssetDatabase.LoadAssetAtPath<RecipeData>("Assets/ScriptableObjects/Recipes/Recipe_Burger.asset");
 
-            GameManager gameMgr = Object.FindFirstObjectByType<GameManager>();
+            GameManager gameMgr = Object.FindAnyObjectByType<GameManager>();
             if (gameMgr != null)
             {
                 SerializedObject gameSO = new SerializedObject(gameMgr);
@@ -259,7 +259,7 @@ namespace LittleChefRestaurant.EditorTools
             }
 
             // Center & ground the Burger cleanly inside the white porcelain well of the plate.
-            AssemblyPlate plate = Object.FindFirstObjectByType<AssemblyPlate>();
+            AssemblyPlate plate = Object.FindAnyObjectByType<AssemblyPlate>();
             if (plate != null)
             {
                 RectTransform plateRt = plate.GetComponent<RectTransform>();
@@ -296,7 +296,7 @@ namespace LittleChefRestaurant.EditorTools
             }
             AssetDatabase.SaveAssets();
 
-            CookingManager cookingMgr = Object.FindFirstObjectByType<CookingManager>();
+            CookingManager cookingMgr = Object.FindAnyObjectByType<CookingManager>();
             var ingredientPaths = new Dictionary<string, string>
             {
                 { "Btn_bun_bottom", "Assets/ScriptableObjects/Ingredients/Ingredient_BottomBun.asset" },
@@ -307,7 +307,7 @@ namespace LittleChefRestaurant.EditorTools
                 { "Btn_bun_top", "Assets/ScriptableObjects/Ingredients/Ingredient_TopBun.asset" }
             };
 
-            IngredientController[] buttons = Object.FindObjectsByType<IngredientController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            IngredientController[] buttons = Object.FindObjectsByType<IngredientController>(FindObjectsInactive.Include);
             foreach (IngredientController ctrl in buttons)
             {
                 if (!ingredientPaths.TryGetValue(ctrl.gameObject.name, out string assetPath))

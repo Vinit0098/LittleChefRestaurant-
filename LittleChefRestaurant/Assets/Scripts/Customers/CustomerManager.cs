@@ -29,6 +29,8 @@ namespace LittleChefRestaurant.Customers
 
         private readonly Dictionary<int, CustomerController> orderToCustomer = new Dictionary<int, CustomerController>();
         private int spawnCounter;
+        private int remainingSpawnsAllowed = -1; // -1 = unlimited (free play)
+        private bool spawningStopped;
 
         public IReadOnlyList<SeatController> Seats => seats;
 
@@ -53,10 +55,40 @@ namespace LittleChefRestaurant.Customers
             GameEvents.OnOrderSelected -= HandleOrderSelected;
         }
 
+        public void ConfigureForLevel(List<CustomerData> allowedCustomers, List<RecipeData> allowedRecipes, int maxSimultaneous, int totalCustomersToSpawn)
+        {
+            if (allowedCustomers != null && allowedCustomers.Count > 0) customerPool = new List<CustomerData>(allowedCustomers);
+            if (allowedRecipes != null && allowedRecipes.Count > 0) recipePool = new List<RecipeData>(allowedRecipes);
+            maxSimultaneousCustomers = Mathf.Clamp(maxSimultaneous, 1, Mathf.Max(1, seats.Count));
+            remainingSpawnsAllowed = totalCustomersToSpawn;
+            spawningStopped = false;
+            spawnCounter = 0;
+
+            StopAllCoroutines();
+            orderToCustomer.Clear();
+            for (int i = 0; i < seats.Count; i++)
+            {
+                if (seats[i] != null && seats[i].CustomerSlot != null)
+                {
+                    seats[i].CustomerSlot.HideEmptySeat();
+                }
+            }
+        }
+
+        public void StopSpawningMore()
+        {
+            spawningStopped = true;
+        }
+
         public void StartInitialCustomers()
         {
             orderToCustomer.Clear();
             int initialCount = Mathf.Min(maxSimultaneousCustomers, GetUnlockedSeatCount());
+            if (remainingSpawnsAllowed >= 0)
+            {
+                initialCount = Mathf.Min(initialCount, remainingSpawnsAllowed);
+            }
+
             for (int i = 0; i < initialCount; i++)
             {
                 TrySpawnOneCustomer(preferStarterOrder: i == 0);
@@ -90,6 +122,8 @@ namespace LittleChefRestaurant.Customers
         private IEnumerator RefillSeatAfterDelay()
         {
             yield return new WaitForSeconds(refillDelaySeconds);
+            if (spawningStopped) yield break;
+            if (remainingSpawnsAllowed == 0) yield break;
             if (GetOccupiedCount() < maxSimultaneousCustomers)
             {
                 TrySpawnOneCustomer(preferStarterOrder: false);
@@ -98,6 +132,11 @@ namespace LittleChefRestaurant.Customers
 
         private bool TrySpawnOneCustomer(bool preferStarterOrder)
         {
+            if (spawningStopped || remainingSpawnsAllowed == 0)
+            {
+                return false;
+            }
+
             if (orderManager == null || customerPool == null || customerPool.Count == 0 || recipePool == null || recipePool.Count == 0)
             {
                 return false;
@@ -122,6 +161,7 @@ namespace LittleChefRestaurant.Customers
 
             RefreshHighlights(orderManager.CurrentOrder);
             spawnCounter++;
+            if (remainingSpawnsAllowed > 0) remainingSpawnsAllowed--;
             return true;
         }
 

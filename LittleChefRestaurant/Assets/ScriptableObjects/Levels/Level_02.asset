@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 308c076941fc0ad48b7b7e42c506ee81, type: 3}
+  m_Name: Level_02
+  m_EditorClassIdentifier: Assembly-CSharp::LittleChefRestaurant.Progression.LevelData
+  levelNumber: 2
+  worldId: world_1_starter
+  levelTitle: Burger Friends
+  targetCustomersToServe: 4
+  completionCoinReward: 60
+  maxSimultaneousCustomers: 2
+  hasVisualTutorial: 0
+  allowedRecipes:
+  - {fileID: 11400000, guid: c3cb91b716a29794db943f8e02d51fc8, type: 2}
+  allowedCustomers:
+  - {fileID: 11400000, guid: 5f35108dbfbae374c9a5f01684a9eaf3, type: 2}
+  - {fileID: 11400000, guid: 9fd181d8f32362245a83bb2f320c7a9b, type: 2}
+  - {fileID: 11400000, guid: 7663f2fb9f7fbff499b2f1e707e5c14f, type: 2}
+  - {fileID: 11400000, guid: dd6b59aee12fada4c8ae6c482c02ae78, type: 2}
+  unlocksRecipeOnComplete: {fileID: 11400000, guid: 4f8d522b546c24f4e9d7328dde8eb4e8, type: 2}
+  twoStarHappyRatio: 0.7
+  threeStarHappyRatio: 0.9

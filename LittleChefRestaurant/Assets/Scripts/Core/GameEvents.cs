@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using LittleChefRestaurant.Cooking;
 using LittleChefRestaurant.Customers;
 using LittleChefRestaurant.Gameplay;
+using LittleChefRestaurant.Progression;
 using Unity.Scripting.LifecycleManagement;
 
 namespace LittleChefRestaurant.Core
 {
     /// <summary>
-    /// Decoupled event hub so gameplay, cooking stations, customers, economy, and UI stay modular.
+    /// Decoupled event hub so gameplay, cooking stations, customers, progression, economy, and UI stay modular.
     /// </summary>
     [AutoStaticsCleanup]
     public static partial class GameEvents
@@ -26,6 +27,10 @@ namespace LittleChefRestaurant.Core
         public static event Action<StationType> OnSuggestedStationChanged;
         public static event Action<string> OnStationItemReady;
         public static event Action<CustomerController> OnCustomerServed;
+        public static event Action<LevelData> OnLevelStarted;
+        public static event Action<int, int> OnLevelProgressChanged;
+        public static event Action<LevelData, int, int> OnLevelCompleted;
+        public static event Action<AchievementData> OnAchievementUnlocked;
 
         public static void RaiseCoinsChanged(int newBalance) => OnCoinsChanged?.Invoke(newBalance);
         public static void RaiseOrderCreated(ActiveOrder order) => OnOrderCreated?.Invoke(order);
@@ -40,6 +45,10 @@ namespace LittleChefRestaurant.Core
         public static void RaiseSuggestedStationChanged(StationType station) => OnSuggestedStationChanged?.Invoke(station);
         public static void RaiseStationItemReady(string ingredientId) => OnStationItemReady?.Invoke(ingredientId);
         public static void RaiseCustomerServed(CustomerController customer) => OnCustomerServed?.Invoke(customer);
+        public static void RaiseLevelStarted(LevelData level) => OnLevelStarted?.Invoke(level);
+        public static void RaiseLevelProgressChanged(int served, int target) => OnLevelProgressChanged?.Invoke(served, target);
+        public static void RaiseLevelCompleted(LevelData level, int stars, int bonusCoins) => OnLevelCompleted?.Invoke(level, stars, bonusCoins);
+        public static void RaiseAchievementUnlocked(AchievementData achievement) => OnAchievementUnlocked?.Invoke(achievement);
 
         public static void ClearAllListeners()
         {
@@ -56,6 +65,10 @@ namespace LittleChefRestaurant.Core
             OnSuggestedStationChanged = null;
             OnStationItemReady = null;
             OnCustomerServed = null;
+            OnLevelStarted = null;
+            OnLevelProgressChanged = null;
+            OnLevelCompleted = null;
+            OnAchievementUnlocked = null;
         }
     }
 }

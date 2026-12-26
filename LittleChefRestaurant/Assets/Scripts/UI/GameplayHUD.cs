@@ -25,6 +25,7 @@ namespace LittleChefRestaurant.UI
         [Header("Top Bar")]
         [SerializeField] private Text coinsText;
         [SerializeField] private RectTransform coinsBadgeRect;
+        [SerializeField] private Text levelProgressText;
         [SerializeField] private Button menuButton;
         [SerializeField] private List<OrderBubbleUI> queueCards = new List<OrderBubbleUI>();
 
@@ -92,6 +93,8 @@ namespace LittleChefRestaurant.UI
             GameEvents.OnStationChanged += HandleStationChanged;
             GameEvents.OnSuggestedStationChanged += HandleSuggestedStationChanged;
             GameEvents.OnStationItemReady += HandleStationItemReady;
+            GameEvents.OnLevelStarted += HandleLevelStarted;
+            GameEvents.OnLevelProgressChanged += HandleLevelProgressChanged;
         }
 
         private void OnDisable()
@@ -105,6 +108,8 @@ namespace LittleChefRestaurant.UI
             GameEvents.OnStationChanged -= HandleStationChanged;
             GameEvents.OnSuggestedStationChanged -= HandleSuggestedStationChanged;
             GameEvents.OnStationItemReady -= HandleStationItemReady;
+            GameEvents.OnLevelStarted -= HandleLevelStarted;
+            GameEvents.OnLevelProgressChanged -= HandleLevelProgressChanged;
         }
 
         private void OnDestroy()
@@ -193,6 +198,21 @@ namespace LittleChefRestaurant.UI
         private void HandleStationItemReady(string ingredientId)
         {
             UpdateTrayReadinessVisuals();
+        }
+
+        private int currentLevelNum = 1;
+        private void HandleLevelStarted(LittleChefRestaurant.Progression.LevelData level)
+        {
+            currentLevelNum = level != null ? level.levelNumber : 1;
+            HandleLevelProgressChanged(0, level != null ? level.targetCustomersToServe : 0);
+        }
+
+        private void HandleLevelProgressChanged(int served, int target)
+        {
+            if (levelProgressText != null)
+            {
+                levelProgressText.text = $"Lv {currentLevelNum}  •  {served}/{target}";
+            }
         }
 
         private void RefreshQueueStrip()

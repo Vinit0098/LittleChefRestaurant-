@@ -19,6 +19,7 @@ namespace LittleChefRestaurant.Core
         [SerializeField] private CustomerManager customerManager;
         [SerializeField] private KitchenController kitchenController;
         [SerializeField] private CookingManager cookingManager;
+        [SerializeField] private LevelManager levelManager;
         [SerializeField] private UIManager uiManager;
 
         public GameState CurrentState { get; private set; } = GameState.Playing;
@@ -37,7 +38,11 @@ namespace LittleChefRestaurant.Core
                 economyManager.NotifyCurrentBalance();
             }
 
-            if (customerManager != null)
+            if (levelManager != null)
+            {
+                levelManager.StartCurrentSavedLevel();
+            }
+            else if (customerManager != null)
             {
                 customerManager.StartInitialCustomers();
             }

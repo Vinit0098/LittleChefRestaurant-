@@ -1,6 +1,6 @@
 # Little Chef Restaurant — Progress Tracker (`PROGRESS.md`)
 
-**Current Phase:** Phase 3 — All 6 Customers, Order Queue & 6 Foods Ready (Awaiting User Build & Test in Unity)  
+**Current Phase:** Phase 4 — Levels 1–5, Results, Achievements & Offline Save Ready (Awaiting User Build & Test in Unity)  
 **Unity Version:** `6000.7.1f1` (Universal 2D, `URP 17.7.0`, New Input System `6.7.0`)  
 **Unity Project Path:** `LittleChefRestaurant/LittleChefRestaurant/`
 
@@ -22,16 +22,17 @@
 - [x] **Phase 2: Android USB Test Build Setup & Safe-Area Responsive Layout (Verified & Committed)**
   - Added `SafeAreaFitter.cs` & `ResponsiveCanvasScaler.cs`, configured Portrait lock & offline Android settings (`com.littlechef.restaurant`, API 26+, ARM64, IL2CPP, ASTC, `forceInternetPermission = false`).
   - Upgraded Burger ingredients, smiling Chef/Benny Bear, and porcelain plate alignment (`baseStartY = 16`). Committed to Git (`0200735`).
-- [x] **Phase 3: All 6 Customers, Order Queue, Forgiving Patience & All 6 Starter Foods (Pending User Verification)**
-  - Added all 6 animal customers (`Benny Bear`, `Coco Bunny`, `Max Fox`, `Mimi Cat`, `Oliver Panda`, `Leo Lion`) with original idle & happy sprites and World 1 order pools (**Override 4**).
-  - Added FIFO order queue (`OrderManager` + `OrderBubbleUI`), 3 dining seats (`SeatController` + `CustomerManager`), gentle forgiving patience bars (never kicks customers out harshly), and tap-to-select orders.
-  - Added all 6 World 1 starter foods + 2 combos (`Classic Combo` & `Cheese Combo`, 35 coins): Burger (no cheese — **Override 1**), Cheeseburger (cheese before patty), French Fries, Sandwich, Hot Dog, Lemonade.
-  - Added 4 interactive stations (`KitchenController` + `StationController`): Counter assembly, Stove with **FLIP!** cue (patty + sausage), Fryer bubbling timer, Drink Station with visible green **Fill Line**.
-  - Built one-click Editor generator (`LittleChefPhase3Builder.cs` → `Little Chef/Phase 3: Build All 6 Customers & 6 Foods`).
+- [x] **Phase 3: All 6 Customers, Order Queue, Forgiving Patience & All 6 Starter Foods (Verified & Committed)**
+  - Fixed Frame 1 ingredient-tray event-order bug, upgraded tapered Lemonade glass + live pouring stream + green fill line, fixed Unity 6.7 `NewScene` asset loading, and added `[AutoStaticsCleanup]`. Committed to Git.
+- [x] **Phase 4: Levels 1–5, Tutorial, Results, Achievements & Offline Save (Pending User Verification)**
+  - Added versioned offline `SaveManager` + `SaveData` (`schemaVersion = 1`, Gold Coins ONLY, atomic `.tmp` write + `.bak` fallback + corrupt-file recovery) and `AppLifecycleHandler` (`OnApplicationPause` / `OnApplicationQuit`).
+  - Added `LevelData` (Levels 1–5: Level 1 visual tutorial, Level 5 "Busy Lunch" = 8 customers / 100 coins), `LevelManager` (forgiving 1–3 stars, single bonus payout), `TutorialOverlayUI`, and `LevelResultUI` (animated star reveal, unlocks, Next Level / Replay / Menu).
+  - Added `AchievementData` + `AchievementManager` (5 core achievements, 100 Gold Coins each, once per achievement).
+  - Upgraded `MainMenuUI` with **Continue** button & saved coin display.
+  - Built one-click Editor generator (`LittleChefPhase4Builder.cs` → `Little Chef/Phase 4: Setup Levels 1-5, Results & Save`).
 
 ## Pending Phases
 
-- [ ] **Phase 4:** Levels 1–5 (Level 1 tutorial, Level 5 "Busy Lunch"), objectives, 1–3 stars, Result screen, 5 Achievements, versioned offline `SaveManager`.
 - [ ] **Phase 5:** Upgrade Shop (Better Stove, More Tables, Better Counter ONLY) + Decoration Mode (preview & Confirm/Cancel), fully saved.
 - [ ] **Phase 6:** Full art/audio asset manifest, animations, SFX/music, Settings toggles, Parent Info/Privacy polish, `CREDITS.md`.
 - [ ] **Phase 7:** Levels 6–30, low-end Android optimization, full pass of all 11 acceptance tests.
@@ -95,8 +96,19 @@
   - `Editor/LittleChefPhase3Builder.cs`
 - **Updated:** `PROGRESS.md`.
 
+### Phase 4
+- **Created Scripts:**
+  - `SaveSystem/SaveData.cs`, `SaveSystem/SaveManager.cs`, `Core/AppLifecycleHandler.cs`
+  - `Progression/LevelData.cs`, `Progression/AchievementData.cs`, `Progression/AchievementManager.cs`
+  - `Gameplay/LevelManager.cs`, `UI/TutorialOverlayUI.cs`, `UI/LevelResultUI.cs`
+- **Updated Scripts:**
+  - `Core/GameEvents.cs`, `Core/GameManager.cs`, `Economy/EconomyManager.cs`, `Customers/CustomerManager.cs`, `UI/MainMenuUI.cs`, `UI/GameplayHUD.cs`
+- **Created Editor Tool:**
+  - `Editor/LittleChefPhase4Builder.cs`
+- **Updated:** `PROGRESS.md`.
+
 ---
 
 ## Exact Next Step
 
-User runs **`Little Chef → Phase 3: Build All 6 Customers & 6 Foods`** inside Unity, presses **Play**, and verifies all 6 customers, FIFO queue, forgiving patience, all 6 foods, combos, and all 4 stations. Once verified, commit Phase 3 and begin **Phase 4** (Levels 1–5, Level 1 visual tutorial, stars, Result screen, 5 Achievements, versioned offline `SaveManager`).
+User runs **`Little Chef → Phase 4: Setup Levels 1-5, Results & Save`**, verifies Level 1 tutorial, Level Result stars, Achievements, and close/reopen save persistence. Once verified, commit Phase 4 and begin **Phase 5** (Upgrade Shop + Decoration Mode with preview & Cancel).

@@ -17,9 +17,17 @@ namespace LittleChefRestaurant.Gameplay
 
         private readonly List<ActiveOrder> activeOrders = new List<ActiveOrder>();
         private int nextOrderId = 1;
+        private int bonusCoinTipPerOrder;
+        private float bonusPatienceSeconds;
 
         public IReadOnlyList<ActiveOrder> ActiveOrders => activeOrders;
         public ActiveOrder CurrentOrder { get; private set; }
+
+        public void SetUpgradeBonuses(int extraTipCoins, float extraPatience)
+        {
+            bonusCoinTipPerOrder = Mathf.Max(0, extraTipCoins);
+            bonusPatienceSeconds = Mathf.Max(0f, extraPatience);
+        }
 
         private void Update()
         {
@@ -40,6 +48,9 @@ namespace LittleChefRestaurant.Gameplay
         public ActiveOrder CreateOrder(CustomerData customer, RecipeData recipe, int seatIndex = 0)
         {
             ActiveOrder order = new ActiveOrder(nextOrderId++, customer, recipe, seatIndex);
+            order.rewardCoins += bonusCoinTipPerOrder;
+            order.maxPatienceSeconds += bonusPatienceSeconds;
+            order.patienceRemaining = order.maxPatienceSeconds;
             activeOrders.Add(order);
 
             GameEvents.RaiseOrderCreated(order);

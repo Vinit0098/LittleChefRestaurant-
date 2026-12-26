@@ -1,6 +1,6 @@
 # Little Chef Restaurant — Progress Tracker (`PROGRESS.md`)
 
-**Current Phase:** Phase 4 — Levels 1–5, Results, Achievements & Offline Save Ready (Awaiting User Build & Test in Unity)  
+**Current Phase:** Phase 5 — Upgrade Shop & Decoration Mode Ready (Awaiting User Build & Test in Unity)  
 **Unity Version:** `6000.7.1f1` (Universal 2D, `URP 17.7.0`, New Input System `6.7.0`)  
 **Unity Project Path:** `LittleChefRestaurant/LittleChefRestaurant/`
 
@@ -24,16 +24,16 @@
   - Upgraded Burger ingredients, smiling Chef/Benny Bear, and porcelain plate alignment (`baseStartY = 16`). Committed to Git (`0200735`).
 - [x] **Phase 3: All 6 Customers, Order Queue, Forgiving Patience & All 6 Starter Foods (Verified & Committed)**
   - Fixed Frame 1 ingredient-tray event-order bug, upgraded tapered Lemonade glass + live pouring stream + green fill line, fixed Unity 6.7 `NewScene` asset loading, and added `[AutoStaticsCleanup]`. Committed to Git.
-- [x] **Phase 4: Levels 1–5, Tutorial, Results, Achievements & Offline Save (Pending User Verification)**
-  - Added versioned offline `SaveManager` + `SaveData` (`schemaVersion = 1`, Gold Coins ONLY, atomic `.tmp` write + `.bak` fallback + corrupt-file recovery) and `AppLifecycleHandler` (`OnApplicationPause` / `OnApplicationQuit`).
-  - Added `LevelData` (Levels 1–5: Level 1 visual tutorial, Level 5 "Busy Lunch" = 8 customers / 100 coins), `LevelManager` (forgiving 1–3 stars, single bonus payout), `TutorialOverlayUI`, and `LevelResultUI` (animated star reveal, unlocks, Next Level / Replay / Menu).
-  - Added `AchievementData` + `AchievementManager` (5 core achievements, 100 Gold Coins each, once per achievement).
-  - Upgraded `MainMenuUI` with **Continue** button & saved coin display.
-  - Built one-click Editor generator (`LittleChefPhase4Builder.cs` → `Little Chef/Phase 4: Setup Levels 1-5, Results & Save`).
+- [x] **Phase 4: Levels 1–5, Tutorial, Results, Achievements & Offline Save (Verified & Committed)**
+  - Fixed `LevelResultUI` coroutine activation & `Awake` guard, cleared Unity 6.7 `FindFirstObjectByType` deprecation warnings. Committed to Git (`96c1e6f`).
+- [x] **Phase 5: Upgrade Shop & Decoration Mode (Pending User Verification)**
+  - Added `UpgradeData` + `UpgradeManager` + `UpgradeShopUI` for **ONLY** `Better Stove`, `More Tables`, and `Better Counter` (**Override 3**: NO oven, NO fridge!).
+  - Added `DecorationData` + `DecorationManager` + `DecorationModeUI` with live restaurant preview, safe **Confirm** (deducts coins & saves + triggers `Restaurant Decorator` achievement), and **Cancel** (reverts completely, 0 coins spent!).
+  - Extended `SaveData` with upgrades, owned decorations, and equipped selections.
+  - Built one-click Editor generator (`LittleChefPhase5Builder.cs` → `Little Chef/Phase 5: Setup Upgrades & Decoration Mode`).
 
 ## Pending Phases
 
-- [ ] **Phase 5:** Upgrade Shop (Better Stove, More Tables, Better Counter ONLY) + Decoration Mode (preview & Confirm/Cancel), fully saved.
 - [ ] **Phase 6:** Full art/audio asset manifest, animations, SFX/music, Settings toggles, Parent Info/Privacy polish, `CREDITS.md`.
 - [ ] **Phase 7:** Levels 6–30, low-end Android optimization, full pass of all 11 acceptance tests.
 
@@ -107,8 +107,19 @@
   - `Editor/LittleChefPhase4Builder.cs`
 - **Updated:** `PROGRESS.md`.
 
+### Phase 5
+- **Created Scripts:**
+  - `Economy/UpgradeData.cs`, `Economy/UpgradeManager.cs`
+  - `Economy/DecorationData.cs`, `Economy/DecorationManager.cs`
+  - `UI/UpgradeShopUI.cs`, `UI/DecorationModeUI.cs`
+- **Updated Scripts:**
+  - `SaveSystem/SaveData.cs`, `Cooking/StationController.cs`, `Gameplay/OrderManager.cs`
+- **Created Editor Tool:**
+  - `Editor/LittleChefPhase5Builder.cs`
+- **Updated:** `PROGRESS.md`.
+
 ---
 
 ## Exact Next Step
 
-User runs **`Little Chef → Phase 4: Setup Levels 1-5, Results & Save`**, verifies Level 1 tutorial, Level Result stars, Achievements, and close/reopen save persistence. Once verified, commit Phase 4 and begin **Phase 5** (Upgrade Shop + Decoration Mode with preview & Cancel).
+User runs **`Little Chef → Phase 5: Setup Upgrades & Decoration Mode`** (with Play Mode **OFF**!), verifies insufficient-coin block, real upgrade effects, Decoration live preview & Cancel (0 coins), Confirm save persistence, and `Restaurant Decorator` achievement. Once verified, commit Phase 5 and begin **Phase 6** (art/audio manifest, SFX/music, Settings toggles, Parent Info/Privacy, `CREDITS.md`).

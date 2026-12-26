@@ -3,6 +3,20 @@ using System.Collections.Generic;
 
 namespace LittleChefRestaurant.SaveSystem
 {
+    [Serializable]
+    public class DecorationSelection
+    {
+        public string slot;
+        public string decorationId;
+
+        public DecorationSelection() { }
+        public DecorationSelection(string slot, string decorationId)
+        {
+            this.slot = slot;
+            this.decorationId = decorationId;
+        }
+    }
+
     /// <summary>
     /// Versioned offline JSON save payload for Little Chef Restaurant.
     /// Version 1.0 uses Gold Coins ONLY (zero gems anywhere in save data).
@@ -21,6 +35,15 @@ namespace LittleChefRestaurant.SaveSystem
         public List<string> unlockedRecipeIds = new List<string>();
         public List<string> claimedAchievementIds = new List<string>();
 
+        // Phase 5 Upgrades (ONLY Better Stove, More Tables, Better Counter — NO oven, NO fridge!)
+        public int betterStoveLevel;
+        public int moreTablesLevel;
+        public int betterCounterLevel;
+
+        // Phase 5 Decorations
+        public List<string> ownedDecorationIds = new List<string>();
+        public List<DecorationSelection> equippedDecorations = new List<DecorationSelection>();
+
         public int totalMealsServed;
         public int totalHappyCustomers;
         public int totalBurgersServed;
@@ -38,6 +61,11 @@ namespace LittleChefRestaurant.SaveSystem
                 levelCompleted = new List<bool>(),
                 unlockedRecipeIds = new List<string> { "burger" },
                 claimedAchievementIds = new List<string>(),
+                betterStoveLevel = 0,
+                moreTablesLevel = 0,
+                betterCounterLevel = 0,
+                ownedDecorationIds = new List<string>(),
+                equippedDecorations = new List<DecorationSelection>(),
                 totalMealsServed = 0,
                 totalHappyCustomers = 0,
                 totalBurgersServed = 0,
@@ -51,6 +79,8 @@ namespace LittleChefRestaurant.SaveSystem
             if (levelCompleted == null) levelCompleted = new List<bool>();
             if (unlockedRecipeIds == null) unlockedRecipeIds = new List<string>();
             if (claimedAchievementIds == null) claimedAchievementIds = new List<string>();
+            if (ownedDecorationIds == null) ownedDecorationIds = new List<string>();
+            if (equippedDecorations == null) equippedDecorations = new List<DecorationSelection>();
 
             while (levelStars.Count < levelCount) levelStars.Add(0);
             while (levelCompleted.Count < levelCount) levelCompleted.Add(false);
@@ -59,6 +89,7 @@ namespace LittleChefRestaurant.SaveSystem
         public bool HasAnyProgress()
         {
             if (coins > 0 || totalMealsServed > 0 || currentLevelIndex > 0) return true;
+            if (betterStoveLevel > 0 || moreTablesLevel > 0 || betterCounterLevel > 0) return true;
             for (int i = 0; i < levelCompleted.Count; i++)
             {
                 if (levelCompleted[i]) return true;

@@ -67,9 +67,16 @@ namespace LittleChefRestaurant.Cooking
         private static readonly Color ReadyColor = new Color(0.24f, 0.72f, 0.34f, 1f);
         private static readonly Color FillCookingColor = new Color(0.98f, 0.70f, 0.18f, 1f);
 
+        private float speedMultiplier = 1f;
+
         public string ReadyIngredientId => readyIngredientId;
         public bool IsReady => state == WorkState.Ready;
         public StationType StationType => stationType;
+
+        public void SetCookSpeedMultiplier(float multiplier)
+        {
+            speedMultiplier = Mathf.Clamp(multiplier, 0.5f, 3f);
+        }
 
         private void Awake()
         {
@@ -93,7 +100,7 @@ namespace LittleChefRestaurant.Cooking
         {
             if (state == WorkState.Cooking)
             {
-                float speed = stationMode == StationMode.DrinkFillLine ? 0.52f : (1f / Mathf.Max(0.5f, cookDurationSeconds));
+                float speed = (stationMode == StationMode.DrinkFillLine ? 0.52f : (1f / Mathf.Max(0.5f, cookDurationSeconds))) * speedMultiplier;
                 progress += Time.deltaTime * speed;
 
                 // Subtle live shimmer on the falling lemonade stream while pouring!

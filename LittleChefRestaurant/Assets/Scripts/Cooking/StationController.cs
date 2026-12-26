@@ -118,8 +118,16 @@ namespace LittleChefRestaurant.Cooking
                     pourStreamRect.localScale = new Vector3(shimmer, 1f, 1f);
                 }
 
-                // Gentle sizzle wiggle on stove/fryer while cooking!
-                if (stationMode != StationMode.DrinkFillLine && itemIconImage != null && bounceRoutine == null)
+                // Gentle sizzle wiggle on stove, or dipping oil bubble bob on deep fryer!
+                if (stationMode == StationMode.FryerBubble && itemIconImage != null && bounceRoutine == null)
+                {
+                    if (!hasBaseIconPos) { baseIconPos = itemIconImage.rectTransform.anchoredPosition; hasBaseIconPos = true; }
+                    float dip = -8f + Mathf.Sin(Time.unscaledTime * 10f) * 3.5f;
+                    float jiggle = Mathf.Sin(Time.unscaledTime * 19f) * 2.2f;
+                    itemIconImage.rectTransform.anchoredPosition = baseIconPos + new Vector2(jiggle, dip);
+                    itemIconImage.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.unscaledTime * 14f) * 3.5f);
+                }
+                else if (stationMode != StationMode.DrinkFillLine && itemIconImage != null && bounceRoutine == null)
                 {
                     float wobble = Mathf.Sin(Time.unscaledTime * 16f) * 2.5f;
                     itemIconImage.rectTransform.localRotation = Quaternion.Euler(0f, 0f, wobble);
@@ -172,6 +180,7 @@ namespace LittleChefRestaurant.Cooking
             if (cueBadge != null) cueBadge.transform.localScale = Vector3.one;
             if (itemIconImage != null)
             {
+                if (hasBaseIconPos) itemIconImage.rectTransform.anchoredPosition = baseIconPos;
                 itemIconImage.rectTransform.localScale = Vector3.one;
                 itemIconImage.rectTransform.localRotation = Quaternion.identity;
             }
@@ -238,7 +247,16 @@ namespace LittleChefRestaurant.Cooking
         {
             state = WorkState.Ready;
             if (cueBadge != null) cueBadge.transform.localScale = Vector3.one;
-            if (itemIconImage != null) itemIconImage.rectTransform.localRotation = Quaternion.identity;
+            if (itemIconImage != null)
+            {
+                itemIconImage.rectTransform.localRotation = Quaternion.identity;
+                if (hasBaseIconPos)
+                {
+                    // Lift golden fries up cleanly out of the oil basket when READY!
+                    float liftY = stationMode == StationMode.FryerBubble ? 16f : 0f;
+                    itemIconImage.rectTransform.anchoredPosition = baseIconPos + new Vector2(0f, liftY);
+                }
+            }
             if (pourStreamObject != null) pourStreamObject.SetActive(false);
             UpdateVisuals();
             TriggerItemBounce();
@@ -387,7 +405,8 @@ namespace LittleChefRestaurant.Cooking
                         actionButtonImage.color = CueColor;
                         break;
                     case WorkState.Ready:
-                        actionButtonText.text = $"{itemDisplayName.ToUpper()} READY ✓";
+                        string shortName = itemDisplayName.StartsWith("Golden ") ? itemDisplayName.Substring(7) : itemDisplayName;
+                        actionButtonText.text = $"{shortName.ToUpper()} READY ✓";
                         actionButtonImage.color = ReadyColor;
                         break;
                 }
